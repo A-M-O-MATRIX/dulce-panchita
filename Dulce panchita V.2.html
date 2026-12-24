@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dulce panchita · Precios de repostería</title>
+<style>
+:root{--bg:#f8f1e8;--paper:#fffaf5;--ink:#38251f;--muted:#705b53;--pink:#f3d4d2;--accent:#82443e;--line:#e5d5c7;--green:#285943;--shadow:0 5px 22px #5d39200c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;background:var(--paper);color:var(--ink);font-weight:650}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.danger{color:#923632}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b66c61;outline-offset:2px}
+header{background:var(--paper);border-bottom:1px solid var(--line)}.wrap{max-width:1120px;margin:auto;padding:0 24px}.brand{display:flex;align-items:center;gap:14px;padding:23px 0 15px}.seal{width:48px;height:48px;border-radius:50%;background:var(--pink);display:grid;place-items:center;color:var(--accent)}.brand h1{font:700 29px/1.1 Georgia,serif;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:.9rem}nav{display:flex;gap:6px;overflow:auto;padding:4px 0 12px}nav button{white-space:nowrap;border:0;background:transparent;color:var(--muted)}nav button.active{background:var(--pink);color:var(--ink)}
+main{padding-top:28px!important;padding-bottom:50px!important}h2,h3{font-family:Georgia,serif;line-height:1.2}h2{font-size:clamp(27px,4vw,40px);margin:0 0 8px}h3{font-size:23px;margin:0 0 12px}p{margin:0 0 12px}.muted,small{color:var(--muted)}.eyebrow{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:750;margin-bottom:8px}.head,.actions,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.head{justify-content:space-between;margin-bottom:20px}.head p{margin:0}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px;min-width:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}.grid .card{margin:0}.recipe-card{text-align:left;display:flex;flex-direction:column;gap:8px;min-height:145px;font-weight:400;padding:20px}.recipe-card.selected{border:2px solid var(--accent);padding:19px;background:#fff3ee}.recipe-card strong{font:700 23px Georgia,serif}.tag{display:inline-block;background:var(--pink);border-radius:20px;padding:3px 10px;font-size:.8rem;color:var(--ink)}.section{margin-top:22px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:14px}label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:.92rem}input,select{width:100%;min-width:0;border:1px solid #d9c8bb;border-radius:10px;background:#fffdf9;color:var(--ink);padding:10px 11px}input[type=checkbox]{width:auto}label.check{flex-direction:row;align-items:center}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:.79rem;color:var(--muted);font-weight:700}td button{padding:.4rem .65rem;font-size:.85rem}tr:last-child td{border-bottom:0}.notice{background:#f8e9d7;border:1px solid #e5c9a4;border-radius:12px;padding:12px 15px;margin:12px 0;color:#65451f}.loss{background:#fbe0dc;color:#812e27;border-color:#e8aba4}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}.metric{background:#f7e9de;border-radius:14px;padding:15px}.metric strong{display:block;font-size:clamp(19px,3vw,28px);color:var(--accent);overflow-wrap:anywhere}.metric small{display:block}.heroPrice{background:var(--accent);color:white}.heroPrice strong,.heroPrice small{color:white}details{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}summary{cursor:pointer;font-weight:650}details[open] summary{margin-bottom:12px}dialog{border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);width:min(650px,94vw);max-height:90vh;overflow:auto;padding:24px;box-shadow:0 12px 60px #39251e33}dialog::backdrop{background:#38251f66}.editrow{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:end;margin:10px 0}.editrow button{padding:10px}.spacer{margin-top:15px}.status{position:fixed;bottom:14px;right:14px;max-width:90vw;background:var(--ink);color:white;border-radius:12px;padding:10px 16px;z-index:5}.status:empty{display:none}.footer{font-size:.8rem;color:var(--muted);padding:0 24px 24px;text-align:center}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.wrap{padding:0 14px}.card{padding:15px;border-radius:16px}.brand{padding-top:15px}.brand h1{font-size:25px}nav{gap:2px}nav button{padding:.6rem .7rem;font-size:.85rem}.editrow{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}th,td{padding:9px 6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><div class="seal" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19h22l-3 9H8zM6 19c-2-4 1-7 5-8 1-4 4-6 7-8-1 4 2 6 5 8 4 2 5 5 3 8M12 22l1 4m5-4v4m5-4-1 4"/></svg></div><div><h1>Dulce panchita</h1><p>Costos y precios de repostería artesanal</p></div></div><nav id="nav" aria-label="Apartados"></nav></div></header>
+<main class="wrap" id="main"></main>
+<div class="footer">Dulce panchita · Exporta un respaldo desde Configuración para conservar una copia.</div>
+<dialog id="modal"></dialog><div id="status" class="status" role="status"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const units=['g','kg','ml','L','unidades','cucharadas','cucharaditas'];
+const spoon=['cucharadas','cucharaditas'];
+const base=u=>u==='kg'?'g':u==='L'?'ml':u;
+const scale=u=>u==='kg'||u==='L'?1000:1;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opt=(arr,val)=>arr.map(x=>'<option value="'+esc(x)+'" '+(String(x)===String(val)?'selected':'')+'>'+esc(x)+'</option>').join('');
+const num=(v)=>v===''||v===null||v===undefined?null:Number(v);
+const valid=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
+const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const names=['Harina','Huevo','Polvo de hornear Royal','Azúcar flor','Plátano','Arándanos','Nuez','Miel','Salsa de caramelo','Salsa de chocolate','Mantequilla','Azúcar','Chocolate bitter','Cacao amargo en polvo','Sal','Leche','Azúcar rubia','Canela','Queso crema','Manjar','Frutillas'];
+const unitDefaults=['kg','unidades','g','g','unidades','g','g','g','g','g','g','g','g','g','g','L','g','g','g','kg','g'];
+function initial(){
+ const ingredients=names.map((name,i)=>({id:'i'+i,name,price:null,quantity:null,unit:unitDefaults[i],equiv:{base:'g',cucharadas:18,cucharaditas:7}}));
+ const line=(i,qty,unit)=>({ingredient:'i'+i,qty,unit});
+ const recipes=[
+ {id:'hot',name:'Hotcakes',yield:1,lines:[line(0,330,'g'),line(1,1,'unidades'),line(2,3,'cucharaditas'),line(3,3,'cucharadas'),line(4,1,'unidades'),line(5,60,'g'),line(6,70,'g')],kind:'sauce',sauce:'i7',sauceQty:null,sauceUnit:'g'},
+ {id:'brown',name:'Brownies',yield:8,lines:[line(10,150,'g'),line(11,250,'g'),line(12,150,'g'),line(13,30,'g'),line(1,2,'unidades'),line(0,70,'g'),line(14,1,'cucharaditas'),line(7,3,'cucharadas')]},
+ {id:'roll',name:'Rollos de canela',yield:12,lines:[line(0,500,'g'),line(15,200,'ml'),line(10,50,'g'),line(1,1,'unidades'),line(11,100,'g'),line(2,1,'cucharadita'),line(16,150,'g'),line(17,50,'g'),line(10,80,'g'),line(3,120,'g'),line(18,150,'g'),line(15,50,'ml')]},
+ {id:'brazo',name:'Brazo de reina',yield:1,kind:'whole',divisions:8,lines:[line(3,180,'g'),line(1,5,'unidades'),line(0,200,'g'),line(19,1,'kg')]},
+ {id:'crepes',name:'Crepes rellenos',yield:15,kind:'fruit',fruits:[{ingredient:'i4',qty:null}],lines:[line(1,7,'unidades'),line(0,600,'g'),line(15,1,'L')]}
+ ];
+ recipes[2].lines[5].unit='cucharaditas';
+ return {version:1,ingredients,recipes,settings:{pack:0,packScope:'porción',other:0,otherScope:'preparación',light:0,lightScope:'preparación',gas:0,gasScope:'preparación',water:0,waterScope:'preparación',otherName:'Otro gasto',markup:30,round:100,currency:'CLP'},overrides:{},promos:{}};
+}
+const key='mesa-dulce-v1';
+const VAT=0.19;
+function migrate(s){
+ if(!s||!s.settings||!s.overrides)return s;
+ for(const i of s.ingredients||[]){
+  i.equiv??={};
+  if(!i.equiv.base){i.equiv.base='g';i.equiv.cucharadas??=18;i.equiv.cucharaditas??=7}
+ }
+ for(const c of [s.settings,...Object.values(s.overrides)]){
+  for(const k of ['light','gas','water']){c[k]??=0;c[k+'Scope']??='preparación'}
+  c.otherName??='Otro gasto';
+ }
+ return s;
+}
+let state=initial(),storageOK=true;
+function check(s){
+ if(!s||s.version!==1||!Array.isArray(s.ingredients)||!Array.isArray(s.recipes)||!s.settings||!s.overrides||!s.promos)throw Error('Formato de respaldo incorrecto');
+ const ids=new Set();
+ for(const i of s.ingredients){if(!i||typeof i.id!=='string'||ids.has(i.id)||typeof i.name!=='string'||!units.includes(i.unit)||!(i.price===null||valid(i.price))||!(i.quantity===null||valid(i.quantity))||!i.equiv||typeof i.equiv!=='object')throw Error('Ingrediente inválido');ids.add(i.id);for(const [k,v] of Object.entries(i.equiv))if(k==='base'? !['g','ml'].includes(v):!['cucharadas','cucharaditas','unidades'].includes(k)||!valid(v)||v===0)throw Error('Equivalencia inválida')}
+ const rids=new Set();
+ for(const r of s.recipes){if(!r||typeof r.id!=='string'||rids.has(r.id)||typeof r.name!=='string'||!valid(r.yield)||r.yield<1||!Array.isArray(r.lines))throw Error('Receta inválida');rids.add(r.id);for(const l of r.lines)if(!ids.has(l.ingredient)||!valid(l.qty)||!units.includes(l.unit))throw Error('Ingrediente de receta inválido');
+ if(r.kind==='sauce'&&(!ids.has(r.sauce)||!(r.sauceQty===null||valid(r.sauceQty))||!units.includes(r.sauceUnit)))throw Error('Salsa inválida');
+ if(r.kind==='fruit'&&(!Array.isArray(r.fruits)||r.fruits.some(f=>!ids.has(f.ingredient)||!(f.qty===null||valid(f.qty)))))throw Error('Fruta inválida')}
+ if(!rids.size||!['CLP','USD','EUR','MXN','ARS','PEN','COP'].includes(s.settings.currency)||![10,50,100,500,1000].includes(s.settings.round))throw Error('Configuración inválida');
+ for(const cfg of [s.settings,...Object.values(s.overrides)]){
+  for(const k of ['pack','other','light','gas','water','markup'])if(!valid(cfg[k]))throw Error('Gasto o porcentaje inválido');
+  for(const k of ['packScope','otherScope','lightScope','gasScope','waterScope'])if(!['porción','preparación'].includes(cfg[k]))throw Error('Gasto inválido');
+  if(typeof cfg.otherName!=='string'||![10,50,100,500,1000].includes(cfg.round))throw Error('Configuración inválida');
+ }
+ for(const arr of Object.values(s.promos))if(!Array.isArray(arr)||arr.some(p=>!Number.isInteger(p.qty)||p.qty<1||!valid(p.discount)||p.discount>100))throw Error('Promoción inválida');
+ return s;
+}
+try{const raw=localStorage.getItem(key);if(raw)state=check(migrate(JSON.parse(raw)))}catch(e){storageOK=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOK=true;queueCloud()}catch(e){storageOK=false;toast('No se pudo guardar. Exporta un respaldo.')}}
+let timer;function toast(msg){$('#status').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('#status').textContent='',3500)}
+const ing=i=>state.ingredients.find(x=>x.id===i);
+const recipe=i=>state.recipes.find(x=>x.id===i);
+const money=n=>n==null||!Number.isFinite(n)?'Pendiente':new Intl.NumberFormat('es-CL',{style:'currency',currency:state.settings.currency,maximumFractionDigits:state.settings.currency==='CLP'?0:2}).format(n);
+const fmt=n=>new Intl.NumberFormat('es-CL',{maximumFractionDigits:4}).format(n);
+function factor(i,u){
+ const from=base(u),to=base(i.unit);
+ if(from===to)return scale(u);
+ const anchor=i.equiv.base;
+ const anchorAmount=(unit)=>base(unit)===anchor?scale(unit):i.equiv[base(unit)]||null;
+ const a=anchorAmount(u),b=anchorAmount(i.unit);
+ return a&&b?a/b:null;
+}
+function costLine(l){
+ const i=ing(l.ingredient);if(!i)return {cost:null,issue:'Ingrediente inexistente'};
+ if(!valid(l.qty)||l.qty===0)return {cost:null,issue:i.name+': falta cantidad utilizada'};
+ if(!valid(i.price)||!valid(i.quantity)||i.quantity<=0)return {cost:null,issue:i.name+': falta precio o cantidad del paquete'};
+ const f=factor(i,l.unit);if(!f||!Number.isFinite(f))return {cost:null,issue:i.name+': falta equivalencia entre '+l.unit+' y '+i.unit};
+ return {cost:l.qty*f*i.price/(i.quantity*scale(i.unit))};
+}
+function linesFor(r){
+ let lines=r.lines.map(l=>({...l,group:'Masa / preparación'}));
+ if(r.kind==='sauce')lines.push({ingredient:r.sauce,qty:r.sauceQty,unit:r.sauceUnit,group:'Salsa'});
+ if(r.kind==='fruit')for(const f of r.fruits)lines.push({ingredient:f.ingredient,qty:f.qty==null?null:f.qty*r.yield,unit:'g',group:'Relleno'});
+ return lines;
+}
+function totals(r){
+ const lines=linesFor(r).map(l=>({...l,...costLine(l)}));const issues=lines.filter(l=>l.issue).map(l=>l.issue);
+ if(r.kind==='fruit'&&!r.fruits.length)issues.push('Selecciona al menos una fruta');
+ const sum=arr=>arr.some(l=>l.cost==null)?null:arr.reduce((a,l)=>a+l.cost,0);
+ return {lines,issues:[...new Set(issues)],total:issues.length?null:sum(lines),base:sum(lines.filter(l=>l.group!=='Relleno')),fruit:r.kind==='fruit'?(r.fruits.length?sum(lines.filter(l=>l.group==='Relleno')):null):0};
+}
+const config=r=>state.overrides[r.id]||state.settings;
+const roundUp=(n,step)=>Math.ceil(n/step-1e-10)*step;
+function calculate(r){
+ const t=totals(r),c={...config(r)},y=r.yield;
+ if(page===2&&r.id===chosen&&trialMarkup!==null)c.markup=trialMarkup;
+ const portions=r.kind==='whole'?r.divisions:y;
+ const extra=(amount,scope)=>scope==='porción'?amount*portions:amount;
+ const extraTotal=['pack','light','gas','water','other'].reduce((sum,k)=>sum+extra(c[k],c[k+'Scope']),0);
+ const total=t.total==null?null:t.total+extraTotal;
+ const cost=total==null?null:total/portions;
+ const raw=cost==null?null:cost*(1+c.markup/100);
+ const suggested=raw==null?null:roundUp(raw,c.round);
+ const tax=suggested==null?null:taxAmount(suggested);
+ const gross=tax==null?null:suggested+tax;
+ return {t,c,total,cost,raw,suggested,tax,gross,portions,profit:suggested==null?null:suggested-cost};
+}
+function currencyRound(n){const f=state.settings.currency==='CLP'?1:100;return Math.round((n+Number.EPSILON)*f)/f}
+const taxAmount=net=>currencyRound(net*VAT);
+const tabs=['Ingredientes comprados','Recetas','Calculadora de precios','Configuración'];
+let page=0,chosen=state.recipes[0].id;
+function render(){
+ if(!recipe(chosen))chosen=state.recipes[0].id;
+ $('#nav').innerHTML=tabs.map((t,i)=>'<button data-nav="'+i+'" class="'+(page===i?'active':'')+'" '+(page===i?'aria-current="page"':'')+'>'+t+'</button>').join('');
+ [catalog,recipes,calculator,settings][page]();
+}
+function heading(k,title,desc,action=''){return '<div class="eyebrow">'+k+'</div><div class="head"><div><h2>'+title+'</h2><p class="muted">'+desc+'</p></div>'+action+'</div>'}
+function catalog(){
+ $('#main').innerHTML=heading('01 · Despensa','Ingredientes comprados','Registra cada compra una sola vez. Los costos se actualizan en todas las recetas.','<button class="primary" data-act="newIng">+ Ingrediente</button>')+
+ '<div class="card tablewrap"><table><thead><tr><th>Ingrediente</th><th>Paquete</th><th>Precio</th><th>Costo base</th><th>Acciones</th></tr></thead><tbody>'+
+ state.ingredients.map(i=>{const ok=valid(i.price)&&i.quantity>0;return '<tr><td><b>'+esc(i.name)+'</b></td><td>'+(i.quantity==null?'Pendiente':fmt(i.quantity)+' '+esc(i.unit))+'</td><td>'+money(i.price)+'</td><td>'+(ok?new Intl.NumberFormat('es-CL',{style:'currency',currency:state.settings.currency,maximumFractionDigits:4}).format(i.price/(i.quantity*scale(i.unit)))+' / '+esc(base(i.unit)):'Pendiente')+'</td><td><div class="actions"><button data-act="editIng" data-id="'+esc(i.id)+'">Editar</button><button class="danger" data-act="delIng" data-id="'+esc(i.id)+'">Eliminar</button></div></td></tr>'}).join('')+'</tbody></table></div>';
+}
+function recipeCards(){return '<div class="grid">'+state.recipes.map(r=>'<button class="recipe-card '+(r.id===chosen?'selected':'')+'" data-act="choose" data-id="'+esc(r.id)+'"><span class="tag">'+(r.kind==='whole'?'Preparación completa':fmt(r.yield)+' porciones')+'</span><strong>'+esc(r.name)+'</strong><small>Ver receta →</small></button>').join('')+'</div>'}
+function ingredientTable(t){return '<div class="tablewrap"><table><thead><tr><th>Ingrediente</th><th>Cantidad</th><th>Costo</th></tr></thead><tbody>'+t.lines.map(l=>'<tr><td>'+esc(ing(l.ingredient)?.name||'Desconocido')+(l.group==='Relleno'?' <small>· relleno</small>':'')+'</td><td>'+(l.qty==null?'Pendiente':fmt(l.qty)+' '+esc(l.unit))+'</td><td>'+money(l.cost)+'</td></tr>').join('')+'</tbody></table></div>'}
+function warning(t){return t.issues.length?'<div class="notice"><b>Datos pendientes</b><ul>'+t.issues.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':''}
+function metric(label,value,hero=false){return '<div class="metric '+(hero?'heroPrice':'')+'"><small>'+label+'</small><strong>'+value+'</strong></div>'}
+function special(r){
+ let html='';
+ if(r.kind==='sauce')html='<div class="fields"><label>Salsa<select data-field="sauce">'+['i7','i8','i9'].filter(ing).map(i=>'<option value="'+i+'" '+(r.sauce===i?'selected':'')+'>'+esc(ing(i).name)+'</option>').join('')+'</select></label><label>Cantidad de salsa<input type="number" min="0.0001" step="any" data-field="sauceQty" value="'+(r.sauceQty??'')+'" placeholder="Por definir"></label><label>Unidad<select data-field="sauceUnit">'+opt(units,r.sauceUnit)+'</select></label></div>';
+ if(r.kind==='whole')html='<div class="fields"><label>Porciones por brazo<select data-field="divisionChoice">'+opt([6,8,10,12,15,16,'Personalizada'],[6,8,10,12,15,16].includes(r.divisions)?r.divisions:'Personalizada')+'</select></label><label>Cantidad personalizada<input type="number" min="1" step="1" data-field="divisions" value="'+r.divisions+'"></label></div>';
+ if(r.kind==='fruit')html='<p class="muted">Selecciona frutas y gramos por porción.</p>'+[['i4','Plátano'],['i5','Arándanos'],['i20','Frutillas']].filter(x=>ing(x[0])).map(([i,n])=>{const f=r.fruits.find(f=>f.ingredient===i);return '<div class="split spacer"><label class="check"><input type="checkbox" data-fruit="'+i+'" '+(f?'checked':'')+'> '+esc(ing(i).name)+'</label><label>Gramos por porción<input type="number" min="0.0001" step="any" data-fruitqty="'+i+'" value="'+(f?.qty??'')+'" '+(f?'':'disabled')+' placeholder="Pendiente"></label></div>'}).join('');
+ return html;
+}
+function recipes(){
+ const r=recipe(chosen),t=totals(r),n=r.kind==='whole'?r.divisions:r.yield;
+ $('#main').innerHTML=heading('02 · Recetario','Recetas','Selecciona una tarjeta para ver y ajustar su preparación.')+recipeCards()+
+ '<section class="card section"><div class="head"><div><h3>'+esc(r.name)+'</h3><p class="muted">Rendimiento · '+fmt(r.yield)+(r.kind==='whole'?' preparación completa':' porciones')+'</p></div><button data-act="editRecipe">Editar receta</button></div>'+special(r)+ingredientTable(t)+
+ '<div class="metrics">'+metric('Ingredientes · preparación',money(t.total))+metric('Ingredientes · porción',money(t.total==null?null:t.total/n))+'</div>'+
+ (r.kind==='fruit'?'<p>Masa · '+money(t.base)+' · Relleno · '+money(t.fruit)+'</p>':'')+warning(t)+'<button class="primary" data-act="toCalc">Calcular precio →</button></section>';
+}
+function configFields(c,prefix){
+ const field=(name,label,html)=>'<label>'+label+html+'</label>';
+ const input=(k)=>'<input type="number" min="0" step="any" required name="'+k+'" value="'+c[k]+'">';
+ const scope=k=>'<select name="'+k+'">'+opt(['porción','preparación'],c[k])+'</select>';
+ const expense=(k,label)=>field(k,label,input(k))+field(k+'Scope',label+' corresponde a',scope(k+'Scope'));
+ return '<div class="fields">'+expense('pack','Empaque')+expense('light','Luz')+expense('gas','Gas')+expense('water','Agua')+
+ field('otherName','Nombre del otro gasto','<input name="otherName" required maxlength="60" value="'+esc(c.otherName)+'">')+expense('other','Otro gasto')+field('markup','Ganancia sobre costo (%)',input('markup'))+
+ field('round','Redondear hacia arriba a','<select name="round">'+opt([10,50,100,500,1000],c.round)+'</select>')+'</div>';
+}
+function readConfig(form){
+ const f=new FormData(form),c={markup:Number(f.get('markup')),round:Number(f.get('round')),otherName:String(f.get('otherName')).trim()||'Otro gasto'};
+ for(const k of ['pack','light','gas','water','other']){c[k]=Number(f.get(k));c[k+'Scope']=f.get(k+'Scope')}
+ return c;
+}
+function calcResults(){
+ const r=recipe(chosen),v=calculate(r);
+ const labels={pack:'Empaque',light:'Luz',gas:'Gas',water:'Agua',other:v.c.otherName};
+ const expenses=['pack','light','gas','water','other'].map(k=>'<tr><td>'+esc(labels[k])+'</td><td>'+money(v.c[k])+' / '+esc(v.c[k+'Scope'])+'</td><td>'+money(v.c[k]*(v.c[k+'Scope']==='porción'?v.portions:1))+'</td></tr>').join('');
+ return '<div class="metrics">'+metric('Ingredientes · preparación',money(v.t.total))+metric('Rendimiento',fmt(v.portions)+' porciones')+
+ metric('Ingredientes · porción',money(v.t.total==null?null:v.t.total/v.portions))+metric('Costo total · preparación',money(v.total))+metric('Costo · porción',money(v.cost))+metric('Precio calculado sin IVA',money(v.raw))+metric('Precio sugerido sin IVA',money(v.suggested))+metric('IVA 19 %',money(v.tax))+metric('Precio final con IVA',money(v.gross),true)+metric('Ganancia neta · porción',money(v.profit))+metric('Ganancia neta · preparación',money(v.profit==null?null:v.profit*v.portions))+'</div>'+
+ (r.kind==='whole'?'<p><b>Brazo completo · precio sugerido con IVA</b> '+money(v.raw==null?null:(()=>{const n=roundUp(v.raw*v.portions,v.c.round);return n+taxAmount(n)})())+'</p>':'')+
+ '<p class="muted">El precio sin IVA se redondea al incremento elegido. El IVA se agrega al precio redondeado.</p>'+
+ '<details><summary>Desglose de gastos</summary><div class="tablewrap"><table><thead><tr><th>Gasto</th><th>Valor</th><th>Por preparación</th></tr></thead><tbody>'+expenses+'</tbody></table></div></details>'+warning(v.t);
+}
+function promotionResult(p){
+ const v=calculate(recipe(chosen));if(v.suggested==null)return '<div class="notice">Completa los costos de la receta para calcular la promoción.</div>';
+ const normal=v.gross*p.qty,discount=normal*p.discount/100,raw=normal-discount,final=roundUp(raw,v.c.round),cost=v.cost*p.qty,net=final/(1+VAT),tax=final-net;
+ return '<div class="metrics">'+metric('Precio normal con IVA',money(normal))+metric('Descuento',money(discount))+metric('Antes de redondear',money(raw))+metric('Promoción con IVA',money(final),true)+metric('IVA incluido',money(tax))+metric('Ahorro cliente',money(normal-final))+metric('Costo total',money(cost))+metric('Ganancia neta',money(net-cost))+'</div>'+
+ (final>=normal?'<div class="notice">El redondeo elimina el descuento.</div>':'')+(net<cost?'<div class="notice loss"><b>Alerta de pérdida</b> · El precio sin IVA queda por debajo del costo.</div>':'');
+}
+function promotions(){
+ const ps=state.promos[chosen]||[];
+ return '<section class="card"><h3>Promociones</h3><p class="muted">El descuento se aplica al precio unitario final con IVA.</p>'+
+ '<form id="promoForm"><div class="fields"><label>Cantidad<select name="preset">'+opt([2,3,6,12,'Personalizada'],2)+'</select></label><label>Cantidad personalizada<input name="custom" type="number" min="1" step="1" disabled></label><label>Descuento (%)<input name="discount" type="number" min="0" max="100" step="any" required placeholder="Ej. 10"></label></div><button class="primary spacer">Guardar promoción</button></form>'+
+ ps.map((p,i)=>'<details open><summary>'+fmt(p.qty)+' unidades · '+fmt(p.discount)+'% de descuento</summary>'+ '<div data-promo-result="'+i+'">'+promotionResult(p)+'</div><button class="danger" data-act="delPromo" data-index="'+i+'">Eliminar promoción</button></details>').join('')+'</section>';
+}
+function calculator(){
+ const r=recipe(chosen),c=config(r);
+ $('#main').innerHTML=heading('03 · Precios','Calculadora de precios','Prueba recargos y consulta el precio final por porción.')+
+ '<section class="card"><label>Receta<select id="calcRecipe">'+state.recipes.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===chosen?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label>'+
+ (r.kind==='whole'||r.kind==='sauce'||r.kind==='fruit'?'<div class="spacer">'+special(r)+'</div>':'')+
+ '<div class="spacer"><label>Porcentaje de ganancia (%)<input id="quickMarkup" type="number" min="0" step="any" value="'+(trialMarkup??c.markup)+'"></label><button class="spacer" data-act="saveMarkup">Guardar porcentaje para esta receta</button></div>'+
+ '<div id="results">'+calcResults()+'</div></section>'+promotions();
+}
+let trialMarkup=null;
+function refreshCalc(){
+ if(page!==2)return;
+ $('#results').innerHTML=calcResults();
+ document.querySelectorAll('[data-promo-result]').forEach(el=>{
+  const p=(state.promos[chosen]||[])[Number(el.dataset.promoResult)];if(p)el.innerHTML=promotionResult(p);
+ });
+}
+function settings(){
+ $('#main').innerHTML=heading('04 · Preferencias','Configuración','Valores generales para todas las recetas sin ajustes específicos.')+
+ '<form id="settingsForm" class="card"><h3>Costos y precios</h3>'+configFields(state.settings,'')+
+ '<div class="fields spacer"><label>Moneda<select name="currency">'+opt(['CLP','USD','EUR','MXN','ARS','PEN','COP'],state.settings.currency)+'</select></label></div><button class="primary spacer">Guardar configuración</button></form>'+
+ '<section class="card"><h3>Ajustes por receta</h3><label>Receta<select id="overrideRecipe">'+state.recipes.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>').join('')+'</select></label><div id="overridePanel"></div></section>'+
+ '<section class="card" id="cloudPanel"></section>'+
+ '<section class="card"><h3>Respaldo de datos</h3><p class="muted">Exporta una copia JSON o importa una copia anterior.</p><div class="actions"><button data-act="export">Exportar JSON</button><button data-act="import">Importar JSON</button><button class="danger" data-act="reset">Restablecer datos iniciales</button></div><input hidden type="file" id="importFile" accept=".json,application/json"></section>';
+ overridePanel();cloudPanel();
+}
+function overridePanel(){
+ const rid=$('#overrideRecipe').value,c=state.overrides[rid]||state.settings;
+ $('#overridePanel').innerHTML='<form id="overrideForm" class="spacer">'+configFields(c,'')+'<div class="actions spacer"><button class="primary">Guardar ajuste</button><button type="button" data-act="clearOverride">Usar valores generales</button></div></form>';
+}
+function modal(html){$('#modal').innerHTML=html;$('#modal').showModal()}
+function closeModal(){$('#modal').close()}
+function modalButtons(){return '<div class="actions spacer"><button class="primary">Guardar</button><button type="button" data-act="close">Cancelar</button></div>'}
+function editIngredient(i){
+ const a=i||{name:'',price:null,quantity:null,unit:'g',equiv:{base:'g',cucharadas:18,cucharaditas:7}};
+ modal('<form id="ingredientForm" data-id="'+esc(i?.id||'')+'"><h3>'+(i?'Editar ingrediente':'Nuevo ingrediente')+'</h3><div class="fields">'+
+ '<label>Nombre<input name="name" required maxlength="100" value="'+esc(a.name)+'"></label>'+
+ '<label>Precio del paquete ('+esc(state.settings.currency)+')<input name="price" type="number" min="0" step="any" value="'+(a.price??'')+'" placeholder="Pendiente"></label>'+
+ '<label>Cantidad del paquete<input name="quantity" type="number" min="0.000001" step="any" value="'+(a.quantity??'')+'" placeholder="Pendiente"></label>'+
+ '<label>Unidad de compra<select name="unit">'+opt(units,a.unit)+'</select></label></div>'+
+ '<details><summary>Equivalencias de medidas</summary><p class="muted">Indica el peso o volumen de una cuchara o de una unidad cuando necesites convertirla. Usa la misma unidad equivalente para todas las medidas de este ingrediente.</p><div class="fields"><label>Unidad equivalente<select name="equivBase">'+opt(['g','ml'],a.equiv.base||(['ml','L'].includes(a.unit)?'ml':'g'))+'</select></label>'+
+ '<label>Una cucharada (g o ml)<input name="tablespoon" type="number" min="0.000001" step="any" value="'+(a.equiv.cucharadas??'')+'"></label>'+
+ '<label>Una cucharadita (g o ml)<input name="teaspoon" type="number" min="0.000001" step="any" value="'+(a.equiv.cucharaditas??'')+'"></label><label>Una unidad (g o ml)<input name="each" type="number" min="0.000001" step="any" value="'+(a.equiv.unidades??'')+'"></label></div></details>'+modalButtons()+'</form>');
+}
+function editRecipe(){
+ const r=recipe(chosen);
+ modal('<form id="recipeForm"><h3>Editar receta</h3><div class="fields"><label>Nombre<input name="name" required value="'+esc(r.name)+'"></label>'+
+ (r.kind==='whole'?'<label>Rendimiento completo<input value="1 preparación" disabled></label>':'<label>Rendimiento (porciones)<input name="yield" type="number" min="1" step="1" required value="'+r.yield+'"></label>')+
+ '</div><h3 class="spacer">Ingredientes de la preparación</h3><div id="editLines"></div><button type="button" data-act="addLine">+ Ingrediente</button>'+
+ (r.kind?'<p class="muted spacer">Las salsas y frutas se ajustan desde la ficha de la receta.</p>':'')+modalButtons()+'</form>');
+ r.lines.forEach(l=>addLine(l));
+}
+function addLine(l={}){
+ const el=document.createElement('div');el.className='editrow';
+ el.innerHTML='<label>Ingrediente<select name="ingredient">'+state.ingredients.map(i=>'<option value="'+esc(i.id)+'" '+(i.id===l.ingredient?'selected':'')+'>'+esc(i.name)+'</option>').join('')+'</select></label>'+
+ '<label>Cantidad<input name="qty" type="number" min="0.000001" step="any" required value="'+(l.qty??'')+'"></label>'+
+ '<label>Unidad<select name="unit">'+opt(units,l.unit||'g')+'</select></label><button type="button" data-act="removeLine" aria-label="Quitar ingrediente">×</button>';
+ $('#editLines').append(el);
+}
+function commit(msg='Cambios guardados'){save();render();if(storageOK)toast(msg)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.nav!==undefined){page=Number(b.dataset.nav);trialMarkup=null;render();return}
+ const act=b.dataset.act;if(!act)return;
+ const k=b.dataset.id;
+ if(act==='close')return closeModal();
+ if(act==='newIng')return editIngredient();
+ if(act==='editIng')return editIngredient(ing(k));
+ if(act==='delIng'){
+  const used=state.recipes.some(r=>linesFor(r).some(l=>l.ingredient===k))||state.recipes.some(r=>r.kind==='sauce'&&['i7','i8','i9'].includes(k)||r.kind==='fruit'&&['i4','i5','i20'].includes(k));
+  if(used){toast('Este ingrediente está vinculado a una receta. Retíralo de la receta antes de eliminarlo.');return}
+  if(confirm('¿Eliminar '+ing(k).name+'?')){state.ingredients=state.ingredients.filter(i=>i.id!==k);commit()}return;
+ }
+ if(act==='choose'){chosen=k;render();return}
+ if(act==='editRecipe')return editRecipe();
+ if(act==='toCalc'){page=2;trialMarkup=null;render();return}
+ if(act==='addLine'){addLine();return}
+ if(act==='removeLine'){b.closest('.editrow').remove();return}
+ if(act==='saveMarkup'){
+  const x=$('#quickMarkup');if(!x.reportValidity()||x.value==='')return;
+  state.overrides[chosen]={...config(recipe(chosen)),markup:Number(x.value)};trialMarkup=null;commit();return;
+ }
+ if(act==='delPromo'){state.promos[chosen].splice(Number(b.dataset.index),1);commit();return}
+ if(act==='clearOverride'){delete state.overrides[$('#overrideRecipe').value];save();overridePanel();toast('Ajuste eliminado');return}
+ if(act==='export'){
+  const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='dulce-panchita-respaldo.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return;
+ }
+ if(act==='import'){$('#importFile').click();return}
+ if(act==='reset'&&confirm('¿Restablecer los datos iniciales? Se perderán los cambios guardados.')){state=initial();chosen=state.recipes[0].id;trialMarkup=null;commit('Datos restablecidos')}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='quickMarkup'){
+  const n=num(e.target.value);if(valid(n)){trialMarkup=n;refreshCalc()}
+ }
+});
+document.addEventListener('change',async e=>{
+ const el=e.target,r=recipe(chosen);
+ if(el.id==='calcRecipe'){chosen=el.value;trialMarkup=null;render();return}
+ if(el.id==='overrideRecipe'){overridePanel();return}
+ if(el.name==='preset'){const c=$('#promoForm [name=custom]');c.disabled=el.value!=='Personalizada';c.required=!c.disabled;return}
+ if(el.id==='importFile'){
+  const file=el.files[0];if(!file)return;
+  try{const data=check(migrate(JSON.parse(await file.text())));if(confirm('¿Reemplazar los datos actuales con este respaldo?')){state=data;chosen=state.recipes[0].id;trialMarkup=null;commit('Respaldo importado')}}catch(err){toast('No se pudo importar: '+err.message)}return;
+ }
+ if(el.dataset.field){
+  const k=el.dataset.field;
+  if(k==='divisionChoice'){if(el.value==='Personalizada'){$('[data-field=divisions]').focus();return}r.divisions=Number(el.value)}
+  else if(k==='divisions'){if(!el.reportValidity()||!Number.isInteger(Number(el.value))||Number(el.value)<1)return;r.divisions=Number(el.value)}
+  else if(k==='sauceQty'){if(!el.reportValidity())return;r.sauceQty=num(el.value)}
+  else r[k]=el.value;
+  save();if(page===2&&trialMarkup!==null){const v=trialMarkup;render();$('#quickMarkup').value=v;refreshCalc()}else render();return;
+ }
+ if(el.dataset.fruit){const i=el.dataset.fruit;if(el.checked)r.fruits.push({ingredient:i,qty:null});else r.fruits=r.fruits.filter(f=>f.ingredient!==i);save();render();return}
+ if(el.dataset.fruitqty){if(!el.reportValidity())return;const f=r.fruits.find(f=>f.ingredient===el.dataset.fruitqty);if(f)f.qty=num(el.value);save();render();return}
+});
+document.addEventListener('submit',e=>{
+ const f=e.target;if(!['ingredientForm','recipeForm','settingsForm','overrideForm','promoForm'].includes(f.id))return;e.preventDefault();
+ const d=new FormData(f);
+ if(f.id==='ingredientForm'){
+  const name=String(d.get('name')).trim();if(!name)return;
+  const k=f.dataset.id||id(),a={id:k,name,price:num(d.get('price')),quantity:num(d.get('quantity')),unit:d.get('unit'),equiv:{base:d.get('equivBase')}};
+  if(d.get('tablespoon')!=='')a.equiv.cucharadas=Number(d.get('tablespoon'));
+  if(d.get('teaspoon')!=='')a.equiv.cucharaditas=Number(d.get('teaspoon'));
+  if(d.get('each')!=='')a.equiv.unidades=Number(d.get('each'));
+  if(f.dataset.id)state.ingredients=state.ingredients.map(i=>i.id===k?a:i);else state.ingredients.push(a);
+  closeModal();commit();return;
+ }
+ if(f.id==='recipeForm'){
+  const r=recipe(chosen),ls=[...$('#editLines').children].map(row=>({ingredient:row.querySelector('[name=ingredient]').value,qty:Number(row.querySelector('[name=qty]').value),unit:row.querySelector('[name=unit]').value}));
+  if(!ls.length){toast('Agrega al menos un ingrediente.');return}
+  r.name=String(d.get('name')).trim();if(!r.name)return;r.lines=ls;if(r.kind!=='whole')r.yield=Number(d.get('yield'));closeModal();commit();return;
+ }
+ if(f.id==='settingsForm'){state.settings={...readConfig(f),currency:d.get('currency')};commit();return}
+ if(f.id==='overrideForm'){state.overrides[$('#overrideRecipe').value]=readConfig(f);save();toast('Ajuste guardado');return}
+ if(f.id==='promoForm'){
+  const qty=Number(d.get('preset')==='Personalizada'?d.get('custom'):d.get('preset')),discount=Number(d.get('discount'));
+  if(!Number.isInteger(qty)||qty<1||!valid(discount)||discount>100)return;
+  (state.promos[chosen]??=[]).push({qty,discount});commit('Promoción guardada');
+ }
+});
+// Sincronización personal mediante Supabase Auth.
+// El respaldo comprimido se guarda en los metadatos del usuario.
+const cloudKey='dulce-panchita-cloud-v1';
+let cloud={url:'',key:'',session:null,enabled:false,dirty:false,revision:null};
+try{cloud={...cloud,...JSON.parse(localStorage.getItem(cloudKey)||'{}')}}catch(e){}
+let cloudMessage='Conecta un proyecto de Supabase para sincronizar.';
+let cloudTimer,cloudBusy=false;
+function rememberCloud(){try{localStorage.setItem(cloudKey,JSON.stringify(cloud))}catch(e){cloudMessage='No se pudo guardar la conexión local.'}}
+function cloudStatus(message){
+ cloudMessage=message;const el=$('#cloudStatus');if(el)el.textContent=message;
+}
+function cloudPanel(){
+ const el=$('#cloudPanel');if(!el)return;
+ el.innerHTML='<h3>Sincronización online</h3><p class="muted">Conecta tu proyecto de Supabase para compartir los datos entre tus dispositivos.</p>'+
+ '<form id="cloudProject"><div class="fields"><label>URL del proyecto<input name="url" type="url" required placeholder="https://proyecto.supabase.co" value="'+esc(cloud.url)+'"></label>'+
+ '<label>Clave pública de Supabase<input name="key" required placeholder="Clave publishable o anon" value="'+esc(cloud.key)+'"></label></div><button class="spacer">Guardar conexión</button></form>'+
+ (cloud.session?'<div class="spacer"><p>Sesión iniciada</p><div class="actions"><button data-act="cloudPush">Subir datos locales</button><button data-act="cloudPull">Descargar de la nube</button><button data-act="cloudToggle">'+(cloud.enabled?'Pausar sincronización':'Activar sincronización')+'</button><button data-act="cloudLogout">Cerrar sesión</button></div></div>':
+ '<form id="cloudLogin" class="spacer"><div class="fields"><label>Correo<input name="email" type="email" autocomplete="email" required></label><label>Contraseña<input name="password" type="password" autocomplete="current-password" minlength="6" required></label></div><div class="actions spacer"><button class="primary" name="mode" value="login">Entrar</button><button name="mode" value="signup">Crear cuenta</button></div></form>')+
+ '<p id="cloudStatus" class="notice" role="status">'+esc(cloudMessage)+'</p><small>Al conectar por primera vez, elige subir o descargar. El respaldo online admite catálogos personales pequeños.</small>';
+}
+async function cloudRequest(path,method='GET',body,token){
+ if(!cloud.url||!cloud.key)throw Error('Guarda primero la conexión de Supabase.');
+ const headers={'apikey':cloud.key,'Content-Type':'application/json'};
+ if(token)headers.Authorization='Bearer '+token;
+ const res=await fetch(cloud.url+'/auth/v1'+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body)});
+ const result=await res.json().catch(()=>({}));
+ if(!res.ok)throw Error(result.msg||result.message||result.error_description||result.error||'Error de conexión ('+res.status+').');
+ return result;
+}
+function setSession(data){
+ cloud.session={access:data.access_token,refresh:data.refresh_token,expires:Date.now()+(data.expires_in||3600)*1000};
+ rememberCloud();
+}
+async function accessToken(){
+ if(!cloud.session)throw Error('Inicia sesión primero.');
+ if(cloud.session.expires<Date.now()+60000){
+  const data=await cloudRequest('/token?grant_type=refresh_token','POST',{refresh_token:cloud.session.refresh});
+  setSession(data);
+ }
+ return cloud.session.access;
+}
+async function encodeBackup(data){
+ const bytes=new TextEncoder().encode(JSON.stringify(data));
+ let packed=bytes,format='j';
+ if(typeof CompressionStream!=='undefined'){
+  packed=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());format='g';
+ }
+ let binary='';for(const b of packed)binary+=String.fromCharCode(b);
+ const result=format+btoa(binary);
+ if(result.length>3200)throw Error('El respaldo supera el tamaño admitido por esta conexión. Exporta un JSON como copia.');
+ return result;
+}
+async function decodeBackup(payload){
+ if(typeof payload!=='string'||!['g','j'].includes(payload[0]))throw Error('Respaldo online inválido.');
+ const bytes=Uint8Array.from(atob(payload.slice(1)),c=>c.charCodeAt(0));
+ const raw=payload[0]==='g'?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(bytes);
+ return check(migrate(JSON.parse(raw)));
+}
+async function remoteData(){
+ const user=await cloudRequest('/user','GET',undefined,await accessToken());
+ return user.user_metadata?.dulce_panchita||null;
+}
+function queueCloud(){
+ if(!cloud.enabled||!cloud.session)return;
+ cloud.dirty=true;rememberCloud();clearTimeout(cloudTimer);
+ cloudTimer=setTimeout(()=>syncCloud('push',false),15000);
+ cloudStatus('Cambios locales pendientes de sincronizar.');
+}
+async function syncCloud(direction,manual){
+ if(cloudBusy)return;
+ if(!cloud.session){cloudStatus('Inicia sesión primero.');return}
+ cloudBusy=true;clearTimeout(cloudTimer);
+ try{
+  const remote=await remoteData(),rev=remote?.revision||null;
+  if(direction==='pull'){
+   if(!remote){cloudStatus('Todavía no hay datos en la nube. Puedes subir los locales.');return}
+   if(!manual&&(cloud.dirty||rev===cloud.revision))return;
+   if(manual&&!confirm('¿Reemplazar los datos locales con los de la nube?'))return;
+   const incoming=await decodeBackup(remote.payload);
+   state=incoming;chosen=state.recipes[0].id;trialMarkup=null;cloud.revision=rev;cloud.dirty=false;cloud.enabled=true;
+   localStorage.setItem(key,JSON.stringify(state));rememberCloud();render();
+   cloudStatus('Datos descargados. Sincronización activa.');
+  }else{
+   if(!manual&&(!cloud.enabled||!cloud.dirty))return;
+   if(rev!==cloud.revision&&!manual){cloud.enabled=false;rememberCloud();cloudStatus('Hay cambios en otro dispositivo. Elige subir o descargar para resolver el conflicto.');return}
+   if(manual&&!confirm(rev&&rev!==cloud.revision?'La nube tiene otra versión. ¿Reemplazarla con los datos locales?':'¿Subir los datos de este dispositivo y activar la sincronización?'))return;
+   const snapshot=JSON.stringify(state),payload=await encodeBackup(state),revision=id();
+   await cloudRequest('/user','PUT',{data:{dulce_panchita:{revision,payload,updatedAt:new Date().toISOString()}}},await accessToken());
+   cloud.revision=revision;cloud.enabled=true;cloud.dirty=JSON.stringify(state)!==snapshot;rememberCloud();
+   cloudStatus(cloud.dirty?'Hay cambios pendientes.':'Datos guardados en la nube.');
+   if(cloud.dirty)cloudTimer=setTimeout(()=>syncCloud('push',false),15000);
+  }
+ }catch(e){cloudStatus('No se pudo sincronizar. '+e.message)}
+ finally{cloudBusy=false;if(page===3&&manual)cloudPanel()}
+}
+async function refreshCloud(){
+ if(!cloud.enabled||!cloud.session||cloudBusy)return;
+ if(cloud.dirty){await syncCloud('push',false);return}
+ if($('#modal').open||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;
+ await syncCloud('pull',false);
+}
+document.addEventListener('submit',async e=>{
+ const f=e.target;if(!['cloudProject','cloudLogin'].includes(f.id))return;
+ e.preventDefault();const d=new FormData(f);
+ if(f.id==='cloudProject'){
+  try{
+   const url=new URL(String(d.get('url')));
+   if(url.protocol!=='https:'||url.pathname!=='/'||url.search||url.hash)throw Error('Usa la URL HTTPS del proyecto.');
+   const publicKey=String(d.get('key')).trim();
+   if(!publicKey||publicKey.startsWith('sb_secret_'))throw Error('Introduce una clave pública.');
+   if(cloud.url!==url.origin||cloud.key!==publicKey){cloud={url:url.origin,key:publicKey,session:null,enabled:false,dirty:false,revision:null};clearTimeout(cloudTimer)}
+   rememberCloud();cloudStatus('Conexión guardada. Inicia sesión.');cloudPanel();
+  }catch(err){cloudStatus(err.message)}
+  return;
+ }
+ try{
+  const signup=e.submitter?.value==='signup',email=String(d.get('email')).trim(),password=String(d.get('password'));
+  const redirect=encodeURIComponent(location.href.split('#')[0]);
+  const result=await cloudRequest(signup?'/signup?redirect_to='+redirect:'/token?grant_type=password','POST',{email,password});
+  if(!result.access_token){cloudStatus('Revisa tu correo para confirmar la cuenta y luego inicia sesión.');f.reset();return}
+  setSession(result);cloud.enabled=false;cloud.dirty=false;cloud.revision=null;rememberCloud();cloudPanel();
+  cloudStatus('Sesión iniciada. Elige subir o descargar tus datos.');
+ }catch(err){cloudStatus('No se pudo iniciar sesión. '+err.message)}
+});
+document.addEventListener('click',e=>{
+ const act=e.target.closest('button')?.dataset.act;if(!act?.startsWith('cloud'))return;
+ if(act==='cloudPush')syncCloud('push',true);
+ if(act==='cloudPull')syncCloud('pull',true);
+ if(act==='cloudToggle'){
+  if(cloud.enabled){cloud.enabled=false;clearTimeout(cloudTimer);rememberCloud();cloudStatus('Sincronización pausada.');cloudPanel()}
+  else cloudStatus('Para activar la sincronización, elige subir o descargar primero.');
+ }
+ if(act==='cloudLogout'){
+  if(cloudBusy)return;
+  cloud.session=null;cloud.enabled=false;cloud.dirty=false;cloud.revision=null;clearTimeout(cloudTimer);rememberCloud();cloudStatus('Sesión cerrada. Los datos locales se conservan.');cloudPanel();
+ }
+});
+async function startCloud(){
+ const hash=new URLSearchParams(location.hash.slice(1));
+ if(hash.has('access_token')&&hash.has('refresh_token')&&cloud.url){
+  setSession({access_token:hash.get('access_token'),refresh_token:hash.get('refresh_token'),expires_in:Number(hash.get('expires_in'))||3600});
+  cloud.enabled=false;cloud.revision=null;cloud.dirty=false;rememberCloud();
+  history.replaceState(null,'',location.pathname+location.search);
+  page=3;cloudMessage='Correo confirmado. Elige subir o descargar tus datos.';render();
+ }else if(cloud.enabled){cloudMessage='Sincronización activa.';await refreshCloud()}
+ else if(cloud.session)cloudMessage='Sesión iniciada. Elige subir o descargar tus datos.';
+ if(page===3)cloudPanel();
+}
+window.addEventListener('focus',refreshCloud);
+window.addEventListener('online',refreshCloud);
+setInterval(refreshCloud,60000);
+
+render();if(!storageOK)toast('Almacenamiento local no disponible. Usa la exportación JSON.');
+startCloud();
+</script>
+</body>
+</html>
