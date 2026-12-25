@@ -25,7 +25,9 @@ const spoon=['cucharadas','cucharaditas'];
 const base=u=>u==='kg'?'g':u==='L'?'ml':u;
 const scale=u=>u==='kg'||u==='L'?1000:1;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const opt=(arr,val)=>arr.map(x=>'<option value="'+esc(x)+'" '+(String(x)===String(val)?'selected':'')+'>'+esc(x)+'</option>').join('');
+const cap=v=>{const s=String(v??'');return s?s[0].toLocaleUpperCase('es')+s.slice(1):s};
+const unitLabels={g:'Gramos (g)',kg:'Kilogramos (kg)',ml:'Mililitros (ml)',L:'Litros (L)',unidades:'Unidades',cucharadas:'Cucharadas',cucharaditas:'Cucharaditas'};
+const opt=(arr,val)=>arr.map(x=>'<option value="'+esc(x)+'" '+(String(x)===String(val)?'selected':'')+'>'+esc(unitLabels[x]||cap(x))+'</option>').join('');
 const num=(v)=>v===''||v===null||v===undefined?null:Number(v);
 const valid=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
 const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
@@ -78,7 +80,7 @@ function check(s){
 }
 try{const raw=localStorage.getItem(key);if(raw)state=check(migrate(JSON.parse(raw)))}catch(e){storageOK=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOK=true;queueCloud()}catch(e){storageOK=false;toast('No se pudo guardar. Exporta un respaldo.')}}
-let timer;function toast(msg){$('#status').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('#status').textContent='',3500)}
+let timer;function toast(msg){$('#status').textContent=cap(msg);clearTimeout(timer);timer=setTimeout(()=>$('#status').textContent='',3500)}
 const ing=i=>state.ingredients.find(x=>x.id===i);
 const recipe=i=>state.recipes.find(x=>x.id===i);
 const money=n=>n==null||!Number.isFinite(n)?'Pendiente':new Intl.NumberFormat('es-CL',{style:'currency',currency:state.settings.currency,maximumFractionDigits:state.settings.currency==='CLP'?0:2}).format(n);
@@ -139,23 +141,23 @@ function heading(k,title,desc,action=''){return '<div class="eyebrow">'+k+'</div
 function catalog(){
  $('#main').innerHTML=heading('01 · Despensa','Ingredientes comprados','Registra cada compra una sola vez. Los costos se actualizan en todas las recetas.','<button class="primary" data-act="newIng">+ Ingrediente</button>')+
  '<div class="card tablewrap"><table><thead><tr><th>Ingrediente</th><th>Paquete</th><th>Precio</th><th>Costo base</th><th>Acciones</th></tr></thead><tbody>'+
- state.ingredients.map(i=>{const ok=valid(i.price)&&i.quantity>0;return '<tr><td><b>'+esc(i.name)+'</b></td><td>'+(i.quantity==null?'Pendiente':fmt(i.quantity)+' '+esc(i.unit))+'</td><td>'+money(i.price)+'</td><td>'+(ok?new Intl.NumberFormat('es-CL',{style:'currency',currency:state.settings.currency,maximumFractionDigits:4}).format(i.price/(i.quantity*scale(i.unit)))+' / '+esc(base(i.unit)):'Pendiente')+'</td><td><div class="actions"><button data-act="editIng" data-id="'+esc(i.id)+'">Editar</button><button class="danger" data-act="delIng" data-id="'+esc(i.id)+'">Eliminar</button></div></td></tr>'}).join('')+'</tbody></table></div>';
+ state.ingredients.map(i=>{const ok=valid(i.price)&&i.quantity>0;return '<tr><td><b>'+esc(cap(i.name))+'</b></td><td>'+(i.quantity==null?'Pendiente':fmt(i.quantity)+' '+esc(i.unit))+'</td><td>'+money(i.price)+'</td><td>'+(ok?new Intl.NumberFormat('es-CL',{style:'currency',currency:state.settings.currency,maximumFractionDigits:4}).format(i.price/(i.quantity*scale(i.unit)))+' / '+esc(base(i.unit)):'Pendiente')+'</td><td><div class="actions"><button data-act="editIng" data-id="'+esc(i.id)+'">Editar</button><button class="danger" data-act="delIng" data-id="'+esc(i.id)+'">Eliminar</button></div></td></tr>'}).join('')+'</tbody></table></div>';
 }
-function recipeCards(){return '<div class="grid">'+state.recipes.map(r=>'<button class="recipe-card '+(r.id===chosen?'selected':'')+'" data-act="choose" data-id="'+esc(r.id)+'"><span class="tag">'+(r.kind==='whole'?'Preparación completa':fmt(r.yield)+' porciones')+'</span><strong>'+esc(r.name)+'</strong><small>Ver receta →</small></button>').join('')+'</div>'}
-function ingredientTable(t){return '<div class="tablewrap"><table><thead><tr><th>Ingrediente</th><th>Cantidad</th><th>Costo</th></tr></thead><tbody>'+t.lines.map(l=>'<tr><td>'+esc(ing(l.ingredient)?.name||'Desconocido')+(l.group==='Relleno'?' <small>· relleno</small>':'')+'</td><td>'+(l.qty==null?'Pendiente':fmt(l.qty)+' '+esc(l.unit))+'</td><td>'+money(l.cost)+'</td></tr>').join('')+'</tbody></table></div>'}
-function warning(t){return t.issues.length?'<div class="notice"><b>Datos pendientes</b><ul>'+t.issues.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':''}
+function recipeCards(){return '<div class="grid">'+state.recipes.map(r=>'<button class="recipe-card '+(r.id===chosen?'selected':'')+'" data-act="choose" data-id="'+esc(r.id)+'"><span class="tag">'+(r.kind==='whole'?'Preparación completa':fmt(r.yield)+' porciones')+'</span><strong>'+esc(cap(r.name))+'</strong><small>Ver receta →</small></button>').join('')+'</div>'}
+function ingredientTable(t){return '<div class="tablewrap"><table><thead><tr><th>Ingrediente</th><th>Cantidad</th><th>Costo</th></tr></thead><tbody>'+t.lines.map(l=>'<tr><td>'+esc(cap(ing(l.ingredient)?.name||'Desconocido'))+(l.group==='Relleno'?' <small>· Relleno</small>':'')+'</td><td>'+(l.qty==null?'Pendiente':fmt(l.qty)+' '+esc(l.unit))+'</td><td>'+money(l.cost)+'</td></tr>').join('')+'</tbody></table></div>'}
+function warning(t){return t.issues.length?'<div class="notice"><b>Datos pendientes</b><ul>'+t.issues.map(x=>'<li>'+esc(cap(x))+'</li>').join('')+'</ul></div>':''}
 function metric(label,value,hero=false){return '<div class="metric '+(hero?'heroPrice':'')+'"><small>'+label+'</small><strong>'+value+'</strong></div>'}
 function special(r){
  let html='';
- if(r.kind==='sauce')html='<div class="fields"><label>Salsa<select data-field="sauce">'+['i7','i8','i9'].filter(ing).map(i=>'<option value="'+i+'" '+(r.sauce===i?'selected':'')+'>'+esc(ing(i).name)+'</option>').join('')+'</select></label><label>Cantidad de salsa<input type="number" min="0.0001" step="any" data-field="sauceQty" value="'+(r.sauceQty??'')+'" placeholder="Por definir"></label><label>Unidad<select data-field="sauceUnit">'+opt(units,r.sauceUnit)+'</select></label></div>';
+ if(r.kind==='sauce')html='<div class="fields"><label>Salsa<select data-field="sauce">'+['i7','i8','i9'].filter(ing).map(i=>'<option value="'+i+'" '+(r.sauce===i?'selected':'')+'>'+esc(cap(ing(i).name))+'</option>').join('')+'</select></label><label>Cantidad de salsa<input type="number" min="0.0001" step="any" data-field="sauceQty" value="'+(r.sauceQty??'')+'" placeholder="Por definir"></label><label>Unidad<select data-field="sauceUnit">'+opt(units,r.sauceUnit)+'</select></label></div>';
  if(r.kind==='whole')html='<div class="fields"><label>Porciones por brazo<select data-field="divisionChoice">'+opt([6,8,10,12,15,16,'Personalizada'],[6,8,10,12,15,16].includes(r.divisions)?r.divisions:'Personalizada')+'</select></label><label>Cantidad personalizada<input type="number" min="1" step="1" data-field="divisions" value="'+r.divisions+'"></label></div>';
- if(r.kind==='fruit')html='<p class="muted">Selecciona frutas y gramos por porción.</p>'+[['i4','Plátano'],['i5','Arándanos'],['i20','Frutillas']].filter(x=>ing(x[0])).map(([i,n])=>{const f=r.fruits.find(f=>f.ingredient===i);return '<div class="split spacer"><label class="check"><input type="checkbox" data-fruit="'+i+'" '+(f?'checked':'')+'> '+esc(ing(i).name)+'</label><label>Gramos por porción<input type="number" min="0.0001" step="any" data-fruitqty="'+i+'" value="'+(f?.qty??'')+'" '+(f?'':'disabled')+' placeholder="Pendiente"></label></div>'}).join('');
+ if(r.kind==='fruit')html='<p class="muted">Selecciona frutas y gramos por porción.</p>'+[['i4','Plátano'],['i5','Arándanos'],['i20','Frutillas']].filter(x=>ing(x[0])).map(([i,n])=>{const f=r.fruits.find(f=>f.ingredient===i);return '<div class="split spacer"><label class="check"><input type="checkbox" data-fruit="'+i+'" '+(f?'checked':'')+'> '+esc(cap(ing(i).name))+'</label><label>Gramos por porción<input type="number" min="0.0001" step="any" data-fruitqty="'+i+'" value="'+(f?.qty??'')+'" '+(f?'':'disabled')+' placeholder="Pendiente"></label></div>'}).join('');
  return html;
 }
 function recipes(){
  const r=recipe(chosen),t=totals(r),n=r.kind==='whole'?r.divisions:r.yield;
- $('#main').innerHTML=heading('02 · Recetario','Recetas','Selecciona una tarjeta para ver y ajustar su preparación.')+recipeCards()+
- '<section class="card section"><div class="head"><div><h3>'+esc(r.name)+'</h3><p class="muted">Rendimiento · '+fmt(r.yield)+(r.kind==='whole'?' preparación completa':' porciones')+'</p></div><button data-act="editRecipe">Editar receta</button></div>'+special(r)+ingredientTable(t)+
+ $('#main').innerHTML=heading('02 · Recetario','Recetas','Selecciona una tarjeta para ver y ajustar su preparación.','<button class="primary" data-act="newRecipe">+ Nueva receta</button>')+recipeCards()+
+ '<section class="card section"><div class="head"><div><h3>'+esc(cap(r.name))+'</h3><p class="muted">Rendimiento · '+fmt(r.yield)+(r.kind==='whole'?' preparación completa':' porciones')+'</p></div><button data-act="editRecipe">Editar receta</button></div>'+special(r)+ingredientTable(t)+
  '<div class="metrics">'+metric('Ingredientes · preparación',money(t.total))+metric('Ingredientes · porción',money(t.total==null?null:t.total/n))+'</div>'+
  (r.kind==='fruit'?'<p>Masa · '+money(t.base)+' · Relleno · '+money(t.fruit)+'</p>':'')+warning(t)+'<button class="primary" data-act="toCalc">Calcular precio →</button></section>';
 }
@@ -165,18 +167,18 @@ function configFields(c,prefix){
  const scope=k=>'<select name="'+k+'">'+opt(['porción','preparación'],c[k])+'</select>';
  const expense=(k,label)=>field(k,label,input(k))+field(k+'Scope',label+' corresponde a',scope(k+'Scope'));
  return '<div class="fields">'+expense('pack','Empaque')+expense('light','Luz')+expense('gas','Gas')+expense('water','Agua')+
- field('otherName','Nombre del otro gasto','<input name="otherName" required maxlength="60" value="'+esc(c.otherName)+'">')+expense('other','Otro gasto')+field('markup','Ganancia sobre costo (%)',input('markup'))+
+ field('otherName','Nombre del otro gasto','<input name="otherName" required maxlength="60" value="'+esc(cap(c.otherName))+'">')+expense('other','Otro gasto')+field('markup','Ganancia sobre costo (%)',input('markup'))+
  field('round','Redondear hacia arriba a','<select name="round">'+opt([10,50,100,500,1000],c.round)+'</select>')+'</div>';
 }
 function readConfig(form){
- const f=new FormData(form),c={markup:Number(f.get('markup')),round:Number(f.get('round')),otherName:String(f.get('otherName')).trim()||'Otro gasto'};
+ const f=new FormData(form),c={markup:Number(f.get('markup')),round:Number(f.get('round')),otherName:cap(String(f.get('otherName')).trim())||'Otro gasto'};
  for(const k of ['pack','light','gas','water','other']){c[k]=Number(f.get(k));c[k+'Scope']=f.get(k+'Scope')}
  return c;
 }
 function calcResults(){
  const r=recipe(chosen),v=calculate(r);
  const labels={pack:'Empaque',light:'Luz',gas:'Gas',water:'Agua',other:v.c.otherName};
- const expenses=['pack','light','gas','water','other'].map(k=>'<tr><td>'+esc(labels[k])+'</td><td>'+money(v.c[k])+' / '+esc(v.c[k+'Scope'])+'</td><td>'+money(v.c[k]*(v.c[k+'Scope']==='porción'?v.portions:1))+'</td></tr>').join('');
+ const expenses=['pack','light','gas','water','other'].map(k=>'<tr><td>'+esc(cap(labels[k]))+'</td><td>'+money(v.c[k])+' / '+esc(v.c[k+'Scope'])+'</td><td>'+money(v.c[k]*(v.c[k+'Scope']==='porción'?v.portions:1))+'</td></tr>').join('');
  return '<div class="metrics">'+metric('Ingredientes · preparación',money(v.t.total))+metric('Rendimiento',fmt(v.portions)+' porciones')+
  metric('Ingredientes · porción',money(v.t.total==null?null:v.t.total/v.portions))+metric('Costo total · preparación',money(v.total))+metric('Costo · porción',money(v.cost))+metric('Precio calculado sin IVA',money(v.raw))+metric('Precio sugerido sin IVA',money(v.suggested))+metric('IVA 19 %',money(v.tax))+metric('Precio final con IVA',money(v.gross),true)+metric('Ganancia neta · porción',money(v.profit))+metric('Ganancia neta · preparación',money(v.profit==null?null:v.profit*v.portions))+'</div>'+
  (r.kind==='whole'?'<p><b>Brazo completo · precio sugerido con IVA</b> '+money(v.raw==null?null:(()=>{const n=roundUp(v.raw*v.portions,v.c.round);return n+taxAmount(n)})())+'</p>':'')+
@@ -198,7 +200,7 @@ function promotions(){
 function calculator(){
  const r=recipe(chosen),c=config(r);
  $('#main').innerHTML=heading('03 · Precios','Calculadora de precios','Prueba recargos y consulta el precio final por porción.')+
- '<section class="card"><label>Receta<select id="calcRecipe">'+state.recipes.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===chosen?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label>'+
+ '<section class="card"><label>Receta<select id="calcRecipe">'+state.recipes.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===chosen?'selected':'')+'>'+esc(cap(x.name))+'</option>').join('')+'</select></label>'+
  (r.kind==='whole'||r.kind==='sauce'||r.kind==='fruit'?'<div class="spacer">'+special(r)+'</div>':'')+
  '<div class="spacer"><label>Porcentaje de ganancia (%)<input id="quickMarkup" type="number" min="0" step="any" value="'+(trialMarkup??c.markup)+'"></label><button class="spacer" data-act="saveMarkup">Guardar porcentaje para esta receta</button></div>'+
  '<div id="results">'+calcResults()+'</div></section>'+promotions();
@@ -215,7 +217,7 @@ function settings(){
  $('#main').innerHTML=heading('04 · Preferencias','Configuración','Valores generales para todas las recetas sin ajustes específicos.')+
  '<form id="settingsForm" class="card"><h3>Costos y precios</h3>'+configFields(state.settings,'')+
  '<div class="fields spacer"><label>Moneda<select name="currency">'+opt(['CLP','USD','EUR','MXN','ARS','PEN','COP'],state.settings.currency)+'</select></label></div><button class="primary spacer">Guardar configuración</button></form>'+
- '<section class="card"><h3>Ajustes por receta</h3><label>Receta<select id="overrideRecipe">'+state.recipes.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>').join('')+'</select></label><div id="overridePanel"></div></section>'+
+ '<section class="card"><h3>Ajustes por receta</h3><label>Receta<select id="overrideRecipe">'+state.recipes.map(r=>'<option value="'+esc(r.id)+'">'+esc(cap(r.name))+'</option>').join('')+'</select></label><div id="overridePanel"></div></section>'+
  '<section class="card" id="cloudPanel"></section>'+
  '<section class="card"><h3>Respaldo de datos</h3><p class="muted">Exporta una copia JSON o importa una copia anterior.</p><div class="actions"><button data-act="export">Exportar JSON</button><button data-act="import">Importar JSON</button><button class="danger" data-act="reset">Restablecer datos iniciales</button></div><input hidden type="file" id="importFile" accept=".json,application/json"></section>';
  overridePanel();cloudPanel();
@@ -230,7 +232,7 @@ function modalButtons(){return '<div class="actions spacer"><button class="prima
 function editIngredient(i){
  const a=i||{name:'',price:null,quantity:null,unit:'g',equiv:{base:'g',cucharadas:18,cucharaditas:7}};
  modal('<form id="ingredientForm" data-id="'+esc(i?.id||'')+'"><h3>'+(i?'Editar ingrediente':'Nuevo ingrediente')+'</h3><div class="fields">'+
- '<label>Nombre<input name="name" required maxlength="100" value="'+esc(a.name)+'"></label>'+
+ '<label>Nombre<input name="name" required maxlength="100" value="'+esc(cap(a.name))+'"></label>'+
  '<label>Precio del paquete ('+esc(state.settings.currency)+')<input name="price" type="number" min="0" step="any" value="'+(a.price??'')+'" placeholder="Pendiente"></label>'+
  '<label>Cantidad del paquete<input name="quantity" type="number" min="0.000001" step="any" value="'+(a.quantity??'')+'" placeholder="Pendiente"></label>'+
  '<label>Unidad de compra<select name="unit">'+opt(units,a.unit)+'</select></label></div>'+
@@ -238,17 +240,18 @@ function editIngredient(i){
  '<label>Una cucharada (g o ml)<input name="tablespoon" type="number" min="0.000001" step="any" value="'+(a.equiv.cucharadas??'')+'"></label>'+
  '<label>Una cucharadita (g o ml)<input name="teaspoon" type="number" min="0.000001" step="any" value="'+(a.equiv.cucharaditas??'')+'"></label><label>Una unidad (g o ml)<input name="each" type="number" min="0.000001" step="any" value="'+(a.equiv.unidades??'')+'"></label></div></details>'+modalButtons()+'</form>');
 }
-function editRecipe(){
- const r=recipe(chosen);
- modal('<form id="recipeForm"><h3>Editar receta</h3><div class="fields"><label>Nombre<input name="name" required value="'+esc(r.name)+'"></label>'+
+function editRecipe(isNew=false){
+ const r=isNew?{name:'',yield:1,lines:[]}:recipe(chosen);
+ modal('<form id="recipeForm" data-new="'+isNew+'"><h3>'+(isNew?'Nueva receta':'Editar receta')+'</h3><div class="fields"><label>Nombre<input name="name" required maxlength="100" value="'+esc(cap(r.name))+'" placeholder="Nombre de la receta"></label>'+
  (r.kind==='whole'?'<label>Rendimiento completo<input value="1 preparación" disabled></label>':'<label>Rendimiento (porciones)<input name="yield" type="number" min="1" step="1" required value="'+r.yield+'"></label>')+
  '</div><h3 class="spacer">Ingredientes de la preparación</h3><div id="editLines"></div><button type="button" data-act="addLine">+ Ingrediente</button>'+
  (r.kind?'<p class="muted spacer">Las salsas y frutas se ajustan desde la ficha de la receta.</p>':'')+modalButtons()+'</form>');
- r.lines.forEach(l=>addLine(l));
+ if(isNew&&state.ingredients.length)addLine();
+ else r.lines.forEach(l=>addLine(l));
 }
 function addLine(l={}){
  const el=document.createElement('div');el.className='editrow';
- el.innerHTML='<label>Ingrediente<select name="ingredient">'+state.ingredients.map(i=>'<option value="'+esc(i.id)+'" '+(i.id===l.ingredient?'selected':'')+'>'+esc(i.name)+'</option>').join('')+'</select></label>'+
+ el.innerHTML='<label>Ingrediente<select name="ingredient">'+state.ingredients.map(i=>'<option value="'+esc(i.id)+'" '+(i.id===l.ingredient?'selected':'')+'>'+esc(cap(i.name))+'</option>').join('')+'</select></label>'+
  '<label>Cantidad<input name="qty" type="number" min="0.000001" step="any" required value="'+(l.qty??'')+'"></label>'+
  '<label>Unidad<select name="unit">'+opt(units,l.unit||'g')+'</select></label><button type="button" data-act="removeLine" aria-label="Quitar ingrediente">×</button>';
  $('#editLines').append(el);
@@ -268,6 +271,7 @@ document.addEventListener('click',e=>{
   if(confirm('¿Eliminar '+ing(k).name+'?')){state.ingredients=state.ingredients.filter(i=>i.id!==k);commit()}return;
  }
  if(act==='choose'){chosen=k;render();return}
+ if(act==='newRecipe')return editRecipe(true);
  if(act==='editRecipe')return editRecipe();
  if(act==='toCalc'){page=2;trialMarkup=null;render();return}
  if(act==='addLine'){addLine();return}
@@ -313,7 +317,7 @@ document.addEventListener('submit',e=>{
  const f=e.target;if(!['ingredientForm','recipeForm','settingsForm','overrideForm','promoForm'].includes(f.id))return;e.preventDefault();
  const d=new FormData(f);
  if(f.id==='ingredientForm'){
-  const name=String(d.get('name')).trim();if(!name)return;
+  const name=cap(String(d.get('name')).trim());if(!name)return;
   const k=f.dataset.id||id(),a={id:k,name,price:num(d.get('price')),quantity:num(d.get('quantity')),unit:d.get('unit'),equiv:{base:d.get('equivBase')}};
   if(d.get('tablespoon')!=='')a.equiv.cucharadas=Number(d.get('tablespoon'));
   if(d.get('teaspoon')!=='')a.equiv.cucharaditas=Number(d.get('teaspoon'));
@@ -322,9 +326,11 @@ document.addEventListener('submit',e=>{
   closeModal();commit();return;
  }
  if(f.id==='recipeForm'){
-  const r=recipe(chosen),ls=[...$('#editLines').children].map(row=>({ingredient:row.querySelector('[name=ingredient]').value,qty:Number(row.querySelector('[name=qty]').value),unit:row.querySelector('[name=unit]').value}));
+  const isNew=f.dataset.new==='true',r=isNew?{id:id()}:recipe(chosen),ls=[...$('#editLines').children].map(row=>({ingredient:row.querySelector('[name=ingredient]').value,qty:Number(row.querySelector('[name=qty]').value),unit:row.querySelector('[name=unit]').value}));
   if(!ls.length){toast('Agrega al menos un ingrediente.');return}
-  r.name=String(d.get('name')).trim();if(!r.name)return;r.lines=ls;if(r.kind!=='whole')r.yield=Number(d.get('yield'));closeModal();commit();return;
+  r.name=cap(String(d.get('name')).trim());if(!r.name)return;r.lines=ls;if(r.kind!=='whole')r.yield=Number(d.get('yield'));
+  if(isNew){state.recipes.push(r);chosen=r.id}
+  closeModal();commit(isNew?'Receta creada':'Cambios guardados');return;
  }
  if(f.id==='settingsForm'){state.settings={...readConfig(f),currency:d.get('currency')};commit();return}
  if(f.id==='overrideForm'){state.overrides[$('#overrideRecipe').value]=readConfig(f);save();toast('Ajuste guardado');return}
@@ -343,7 +349,7 @@ let cloudMessage='Conecta un proyecto de Supabase para sincronizar.';
 let cloudTimer,cloudBusy=false;
 function rememberCloud(){try{localStorage.setItem(cloudKey,JSON.stringify(cloud))}catch(e){cloudMessage='No se pudo guardar la conexión local.'}}
 function cloudStatus(message){
- cloudMessage=message;const el=$('#cloudStatus');if(el)el.textContent=message;
+ cloudMessage=cap(message);const el=$('#cloudStatus');if(el)el.textContent=cloudMessage;
 }
 function cloudPanel(){
  const el=$('#cloudPanel');if(!el)return;
