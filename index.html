@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f1e7">
+<title>Dulce panchita · Repostería artesanal</title>
+<style>
+:root{--bg:#f7f1e7;--paper:#fffaf2;--cream:#efe4d5;--ink:#392a22;--muted:#766253;--accent:#9a542e;--gold:#bd7944;--line:#e3d3c0;--shadow:0 12px 30px #67442a14}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 system-ui,-apple-system,sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:.65rem 1rem;font-weight:650}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);border-color:var(--accent);color:#fff9ef}button.danger{color:#963c30}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1200px,100%);margin:auto;padding-inline:clamp(16px,4vw,52px)}header{background:var(--paper);border-bottom:1px solid var(--line)}.topbar{min-height:83px;display:flex;align-items:center;gap:25px}.brand{display:flex;align-items:center;gap:10px;flex:none}.brand-mark{width:42px;height:42px;color:var(--accent)}.brand h1,.script{font-family:"Snell Roundhand","Brush Script MT","Segoe Script",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-.055em}.brand h1{font-size:clamp(23px,3vw,32px);line-height:1;margin:0}.brand p{margin:3px 0 0;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}nav{display:flex;align-items:center;gap:12px;flex:1;min-width:0}nav .nav-links{display:flex;gap:6px;align-items:center;overflow:auto;flex:1}nav button{border:0;background:transparent;color:var(--muted);white-space:nowrap;font-size:.91rem}nav button.active{background:#edddc9;color:var(--accent)}nav .settings-tab{display:flex;gap:7px;align-items:center;margin-left:auto;border:1px solid var(--line)}.settings-tab svg{width:20px;height:20px}
+.hero{position:relative;overflow:hidden;background:#dcc3a4;border-bottom:1px solid #d6b99a;min-height:clamp(275px,36vw,420px);isolation:isolate}.hero[hidden]{display:none}.hero-art{position:absolute;inset:0 0 0 33%;z-index:-2;width:67%;height:100%;object-fit:cover}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#a27d5d 0%,#ae8a69 24%,#b29273e8 35%,#b2927300 59%)}.hero-content{min-height:inherit;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-block:36px;color:#fffaf0}.hero-kicker{font-size:.72rem;font-weight:700;letter-spacing:.19em;text-transform:uppercase;color:#fff0d9}.hero h2{font-size:clamp(36px,5.5vw,75px);line-height:1.05;margin:10px 0 12px;max-width:580px;text-shadow:0 2px 15px #55341633}.hero p{max-width:390px;font-size:clamp(.95rem,1.5vw,1.12rem);color:#fff5e7;margin:0 0 21px}.hero button{background:#fff3dc;color:#744322;border:0;border-radius:30px;padding:12px 22px}
+main{padding-block:32px 56px!important}h2,h3{font-family:Georgia,serif;line-height:1.2}h2{font-size:clamp(27px,4vw,42px);margin:0 0 8px}h3{font-size:23px;margin:0 0 12px}p{margin:0 0 12px}.muted,small{color:var(--muted)}.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:750;margin-bottom:7px}.head,.actions,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.head{justify-content:space-between;margin-bottom:20px}.head p{margin:0}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,24px);box-shadow:var(--shadow);margin-bottom:16px;min-width:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}.grid .card{margin:0}.recipe-card{text-align:left;display:flex;flex-direction:column;gap:7px;min-width:0;overflow:hidden;padding:0 0 16px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);font-weight:400}.recipe-card.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),var(--shadow)}.recipe-card .art{width:100%;height:155px;display:block;background:#f0e4d3}.recipe-card strong,.recipe-card small,.recipe-card .tag{margin-inline:16px}.recipe-card strong{font:700 22px Georgia,serif}.tag{align-self:flex-start;display:inline-block;background:#edddc9;border-radius:20px;padding:3px 10px;font-size:.77rem;color:var(--accent);margin-top:5px;font-weight:700}.section{margin-top:24px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:14px}label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:.92rem}input,select{width:100%;min-width:0;border:1px solid #d9c8b5;border-radius:10px;background:#fffcf7;color:var(--ink);padding:10px 11px}input[type=checkbox]{width:auto}label.check{flex-direction:row;align-items:center}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:.79rem;color:var(--muted)}td button{padding:.4rem .65rem;font-size:.85rem}tr:last-child td{border-bottom:0}.notice{background:#f5e5cf;border:1px solid #e5c9a4;border-radius:12px;padding:12px 15px;margin:12px 0;color:#65451f}.loss{background:#fbe0dc;color:#812e27;border-color:#e8aba4}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}.metric{background:#f1e5d4;border-radius:14px;padding:15px}.metric strong{display:block;font-size:clamp(19px,3vw,28px);color:var(--accent);overflow-wrap:anywhere}.metric small{display:block}.heroPrice{background:var(--accent);color:white}.heroPrice strong,.heroPrice small{color:white}details{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}summary{cursor:pointer;font-weight:650}details[open] summary{margin-bottom:12px}dialog{border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);width:min(650px,94vw);max-height:90vh;overflow:auto;padding:24px;box-shadow:0 12px 60px #39251e33}dialog::backdrop{background:#38251f66}.editrow{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:end;margin:10px 0}.editrow button{padding:10px}.spacer{margin-top:15px}.status{position:fixed;bottom:14px;right:14px;max-width:90vw;background:var(--ink);color:white;border-radius:12px;padding:10px 16px;z-index:5}.status:empty{display:none}.footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted);font-size:.85rem}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.expense-panel{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#f6ecdf}
+@media(max-width:760px){.topbar{flex-wrap:wrap;gap:6px;padding-block:13px}.brand-mark{width:34px;height:34px}nav{width:100%;flex:auto;gap:5px}nav button{font-size:.78rem;padding:.55rem .65rem}.settings-tab .settings-label{display:none}.hero{min-height:260px}.hero-art{left:20%;width:80%;opacity:.85}.hero:before{background:linear-gradient(90deg,#8d6b50 0%,#a17b5cdd 34%,#b2927330 75%)}.hero-content{padding-block:26px}.hero p{max-width:260px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.recipe-card .art{height:110px}.recipe-card strong{font-size:17px}.recipe-card strong,.recipe-card small,.recipe-card .tag{margin-inline:10px}.editrow,.split{grid-template-columns:1fr 1fr}th,td{padding:9px 6px}}
+@media(max-width:390px){.split{grid-template-columns:1fr}.hero h2{font-size:34px}.hero p{font-size:.87rem}}
+.recipe-card .art{object-fit:cover}.photo-preview{width:min(100%,240px);max-height:160px;object-fit:cover;border-radius:12px;display:block;margin:8px 0}.sale-list{display:grid;gap:10px}.sale-row{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}.sale-row .head{margin-bottom:6px}.sale-row p{margin:0}.sale-row .muted{font-size:.88rem}.settings-tab{margin-left:0!important}nav .utility-label{display:inline}.sale-preview{margin-top:14px}.photo-help{font-size:.8rem;color:var(--muted)}
+@media(max-width:760px){nav .utility-label{display:none}nav .settings-tab{padding:.55rem .65rem}nav .settings-tab svg{width:19px;height:19px}}
+</style>
+</head>
+<body>
+<header><div class="wrap topbar">
+<div class="brand"><svg class="brand-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 29h32l-4 11H12zM9 29c-3-5 1-9 7-11 0-5 5-8 9-11-1 7 3 9 6 12 7 2 10 6 8 10M16 33l2 5m6-5v5m8-5-2 5M19 22c2-3 5-5 8-7"/></svg><div><h1>Dulce panchita</h1><p>Repostería artesanal</p></div></div>
+<nav id="nav" aria-label="Apartados"></nav></div></header>
+<section class="hero" id="hero" aria-label="Dulce panchita">
+<svg class="hero-art" viewBox="0 0 820 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="dp-bg" x2=".2" y2="1"><stop stop-color="#9c7758"/><stop offset=".52" stop-color="#d8bea0"/><stop offset=".53" stop-color="#e9d5b7"/><stop offset="1" stop-color="#c8a789"/></linearGradient>
+<linearGradient id="dp-crust" x1=".1" y1="0" x2=".65" y2="1"><stop stop-color="#f9cf81"/><stop offset=".23" stop-color="#e8a64e"/><stop offset=".54" stop-color="#b85d22"/><stop offset=".78" stop-color="#d38636"/><stop offset="1" stop-color="#854017"/></linearGradient>
+<linearGradient id="dp-fold" x1="0" y1="0" x2=".75" y2="1"><stop stop-color="#ffdb8c"/><stop offset=".38" stop-color="#e9a750"/><stop offset=".7" stop-color="#ba6427"/><stop offset="1" stop-color="#76340f"/></linearGradient>
+<linearGradient id="dp-pink" x2=".2" y2="1"><stop stop-color="#f7c2c0"/><stop offset=".48" stop-color="#db8f91"/><stop offset="1" stop-color="#a65d66"/></linearGradient>
+<linearGradient id="dp-choc" x2=".2" y2="1"><stop stop-color="#986349"/><stop offset=".5" stop-color="#603322"/><stop offset="1" stop-color="#351b15"/></linearGradient>
+<linearGradient id="dp-cream" x2=".3" y2="1"><stop stop-color="#fff5db"/><stop offset=".55" stop-color="#e6c798"/><stop offset="1" stop-color="#b98956"/></linearGradient>
+<filter id="dp-shadow" x="-.3" y="-1" width="1.6" height="3"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="dp-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
+<filter id="dp-bokeh"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<path fill="url(#dp-bg)" d="M0 0h820v420H0z"/>
+<g fill="#ffe4ad" opacity=".75" filter="url(#dp-bokeh)"><circle cx="95" cy="49" r="12"/><circle cx="180" cy="95" r="9"/><circle cx="275" cy="32" r="15"/><circle cx="405" cy="70" r="9"/><circle cx="570" cy="30" r="12"/><circle cx="745" cy="86" r="13"/></g>
+<ellipse cx="510" cy="346" rx="290" ry="27" fill="#5c3e26" opacity=".4" filter="url(#dp-shadow)"/>
+<path d="M231 318q78-28 260-20l250 12q30 12 7 27-107 29-326 20l-170-17q-35-7-21-22" fill="#f3e8d5" stroke="#c4ae94" stroke-width="3"/>
+<path d="M257 323q166 29 471 0" fill="none" stroke="#fff5e1" stroke-width="4"/>
+<g transform="translate(240 97) rotate(-9 150 100)">
+<path d="M14 158Q4 118 40 82 78 35 148 24q88-12 128 52 30 45 12 84l-33-18q-20-43-62-43-58-10-89 39l-45 36z" fill="url(#dp-crust)" stroke="#8f4920" stroke-width="2"/>
+<g fill="url(#dp-fold)" stroke="#98501f" stroke-width="1.6">
+<path d="M29 98q-17 29-13 60l35 16q-3-36 25-72z"/><path d="M57 66q-29 34-24 78l38 12q-1-43 31-83z"/>
+<path d="M91 41q-33 34-34 84l43 12q-2-48 33-93z"/><path d="M132 26q-34 33-36 91l43 7q-4-48 31-97z"/>
+<path d="M175 28q-28 37-30 92l43-10q-3-36 25-70z"/><path d="M215 41q-22 33-24 67l35 10q1-28 21-46z"/>
+<path d="M249 65q-15 28-15 52l22 26 30 17q9-47-37-95z"/>
+</g>
+<g fill="none" stroke="#ffe0a0" stroke-width="2" opacity=".65"><path d="M52 83q-20 30-19 54m58-86q-28 36-27 69m68-84q-29 35-29 73m73-74q-23 31-24 67m61-54q-17 25-19 49"/></g>
+</g>
+<g transform="translate(435 95) rotate(15 125 115)">
+<path d="M26 195Q1 170 17 124 41 42 120 19q76-23 113 37 29 52 3 111l-37 34q-54 35-121 12z" fill="url(#dp-crust)" stroke="#8e481e" stroke-width="2.5"/>
+<g fill="url(#dp-fold)" stroke="#9f5627" stroke-width="1.8">
+<path d="M62 47q66-45 129-12l26 23q-92-32-173 16z"/>
+<path d="M42 71q82-47 174-13l18 25q-100-29-208 23z"/>
+<path d="M26 102q108-54 208-21l7 28q-105-24-226 26z"/>
+<path d="M16 132q112-50 225-25l-1 29q-115-17-229 24z"/>
+<path d="M12 156q112-38 227-22l-10 28q-108-12-210 19z"/>
+<path d="M20 178q102-27 208-18l-21 24q-92-7-171 15z"/>
+<path d="M39 196q87-20 166-14-43 48-137 29z"/>
+</g>
+<g stroke="#ffdb8e" stroke-width="3" opacity=".7" fill="none"><path d="M64 52q70-32 138-8M39 83q91-42 185-12M23 113q103-43 210-19M17 143q112-38 218-23M24 167q104-30 204-22M45 191q76-20 155-20"/></g>
+</g>
+<g transform="translate(154 263) rotate(-6 64 42)">
+<ellipse cx="64" cy="69" rx="68" ry="14" fill="#68432f" opacity=".35" filter="url(#dp-shadow)"/>
+<path d="M5 42q58-14 118-1v12q-58 25-118 0z" fill="#a85665"/>
+<path d="M5 42q58-14 118-1v8q-58 21-118 0z" fill="#f0bdab"/>
+<path d="M4 43q-1-28 30-36 38-12 72 5 20 10 19 31-61 23-121 0" fill="url(#dp-pink)"/>
+<path d="M16 29q38-27 86-9" stroke="#f7d0c7" stroke-width="3" opacity=".7" fill="none"/>
+</g>
+<g fill="#b99064" opacity=".85"><ellipse cx="126" cy="351" rx="4" ry="2"/><ellipse cx="178" cy="379" rx="3" ry="2"/><ellipse cx="729" cy="369" rx="5" ry="2"/><ellipse cx="680" cy="382" rx="2" ry="2"/></g>
+</svg>
+<div class="wrap hero-content"><span class="hero-kicker">Taller de repostería</span><h2 class="script">Dulce panchita</h2><p>Recetas, ingredientes y precios de tu taller en un solo lugar.</p><button data-nav="2">Calcular precios →</button></div>
+</section>
+<main class="wrap" id="main"></main>
+<footer class="footer">Dulce panchita · Guarda una copia JSON desde Configuración.</footer>
+<dialog id="modal"></dialog><div id="status" class="status" role="status"></div>
+<script>
+'use strict';
+
+function pastryArt(name){
+ const n=String(name).toLowerCase();
+ let shape='';
+ if(/brown|chocolat|cacao/.test(n)){
+  shape='<g stroke="#5a2e1d" stroke-width="1.5"><path d="M69 83l69-29 57 28-72 34z" fill="#81503a"/><path d="M69 83l54 33v28l-54-30z" fill="#613724"/><path d="M123 116l72-34v30l-72 32z" fill="url(#dp-choc)"/><path d="M92 59l61-24 51 24-64 28z" fill="#936149"/><path d="M92 59l48 28v24L92 83z" fill="#6e402b"/><path d="M140 87l64-28v25l-64 27z" fill="url(#dp-choc)"/></g><g fill="#d9a67b"><path d="M112 57l9-3 5 4-10 4zM145 48l8-3 4 4-8 3zM164 64l8-4 5 3-9 4zM95 84l8-3 4 4-8 3z"/></g>';
+ }else if(/canela|roll/.test(n)){
+  shape='<path d="M72 94q-3-30 32-44 39-15 75 4 26 14 23 39l-7 30q-22 25-67 23-40-3-53-25z" fill="url(#dp-crust)" stroke="#9a5125" stroke-width="2"/><ellipse cx="137" cy="82" rx="65" ry="37" fill="url(#dp-cream)"/><path d="M88 83q1-28 42-32 39-4 57 19 16 23-17 37-27 11-49-4-20-13-5-28 13-12 31-5 18 8 5 19-9 6-19 0-5-5 1-8" fill="none" stroke="#a55d2f" stroke-width="5" stroke-linecap="round"/><path d="M83 100q42 20 106-4" fill="none" stroke="#fff0d4" stroke-width="5" opacity=".8"/>';
+ }else if(/hot|panque|tortita/.test(n)){
+  shape=Array.from({length:4},(_,i)=>'<g transform="translate(0 '+(-i*13)+')"><path d="M68 111q8-18 65-20 63 0 71 20v9q-11 17-69 19-57-2-67-19z" fill="url(#dp-crust)" stroke="#a45c26" stroke-width="1.5"/><ellipse cx="136" cy="110" rx="68" ry="19" fill="url(#dp-fold)"/></g>').join('')+'<path d="M112 63q21-15 52-6 22 7 6 15l-19 8q-1 13-8 14-7-3-7-15l-24-7z" fill="#9c5429" opacity=".9"/><path d="M121 55l23-5 15 7-23 7z" fill="#f6da8d"/><g fill="url(#dp-choc)"><circle cx="103" cy="61" r="7"/><circle cx="115" cy="54" r="7"/><circle cx="174" cy="60" r="6"/></g>';
+ }else if(/crepe/.test(n)){
+  shape='<g stroke="#a55f2b" stroke-width="2"><path d="M66 116l74-70q34 22 57 76-59 28-131-6z" fill="url(#dp-crust)"/><path d="M73 115l69-64 21 70q-45 16-90-6z" fill="url(#dp-fold)"/><path d="M142 51l19 69 35 2z" fill="#cd8641"/></g><g fill="#c86768"><ellipse cx="173" cy="111" rx="8" ry="5"/><ellipse cx="183" cy="115" rx="7" ry="5"/><ellipse cx="167" cy="118" rx="6" ry="4"/></g><path d="M98 97l30-16m-41 30 37-17" stroke="#ffe2a0" stroke-width="3" opacity=".6"/>';
+ }else{
+  shape='<g transform="rotate(-8 135 93)"><path d="M67 81q0-23 29-36l77 3q28 7 29 34l-7 40q-20 23-69 20-42-2-56-27z" fill="url(#dp-crust)" stroke="#9b5427" stroke-width="2"/><ellipse cx="132" cy="91" rx="60" ry="43" fill="url(#dp-cream)" stroke="#a3612e" stroke-width="2"/><path d="M88 92q0-30 39-36 35-4 49 20 14 23-11 38-28 17-51-1-20-14-5-31 13-14 31-7 15 6 9 20-6 10-17 5-6-3-3-9" fill="none" stroke="#b47742" stroke-width="7" stroke-linecap="round"/><path d="M75 70q7-14 23-22l68 2" fill="none" stroke="#ffe1a3" stroke-width="3"/></g>';
+ }
+ let seed=17;const rand=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ const dust=Array.from({length:48},()=>'<circle cx="'+(78+rand()*115).toFixed(1)+'" cy="'+(49+rand()*66).toFixed(1)+'" r="'+(.35+rand()*.75).toFixed(1)+'"/>').join('');
+ return '<svg class="art" viewBox="0 0 270 165" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="card-bg" x2=".9" y2="1"><stop stop-color="#f7ebd9"/><stop offset="1" stop-color="#e9d6ba"/></linearGradient></defs><path fill="url(#card-bg)" d="M0 0h270v165H0z"/><ellipse cx="137" cy="136" rx="94" ry="13" fill="#88613c" opacity=".24" filter="url(#dp-shadow)"/><ellipse cx="135" cy="124" rx="92" ry="28" fill="#f8edda" stroke="#dbc6a7" stroke-width="2"/><ellipse cx="135" cy="123" rx="77" ry="20" fill="none" stroke="#e4d1b4"/>'+shape+'<g fill="#fff4d9" opacity=".57">'+dust+'</g></svg>';
+}
+
+const $=s=>document.querySelector(s);
+const units=['g','kg','ml','L','unidades','cucharadas','cucharaditas'];
+const spoon=['cucharadas','cucharaditas'];
+const base=u=>u==='kg'?'g':u==='L'?'ml':u;
+const scale=u=>u==='kg'||u==='L'?1000:1;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=v=>{const s=String(v??'');return s?s[0].toLocaleUpperCase('es')+s.slice(1):s};
+const unitLabels={g:'Gramos (g)',kg:'Kilogramos (kg)',ml:'Mililitros (ml)',L:'Litros (L)',unidades:'Unidades',cucharadas:'Cucharadas',cucharaditas:'Cucharaditas'};
+const opt=(arr,val)=>arr.map(x=>'<option value="'+esc(x)+'" '+(String(x)===String(val)?'selected':'')+'>'+esc(unitLabels[x]||cap(x))+'</option>').join('');
+const num=(v)=>v===''||v===null||v===undefined?null:Number(v);
+const valid=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
+const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const names=['Harina','Huevo','Polvo de hornear Royal','Azúcar flor','Plátano','Arándanos','Nuez','Miel','Salsa de caramelo','Salsa de chocolate','Mantequilla','Azúcar','Chocolate bitter','Cacao amargo en polvo','Sal','Leche','Azúcar rubia','Canela','Queso crema','Manjar','Frutillas'];
+const unitDefaults=['kg','unidades','g','g','unidades','g','g','g','g','g','g','g','g','g','g','L','g','g','g','kg','g'];
+function initial(){
+ const ingredients=names.map((name,i)=>({id:'i'+i,name,price:null,quantity:null,unit:unitDefaults[i],equiv:{base:'g',cucharadas:18,cucharaditas:7}}));
+ const line=(i,qty,unit)=>({ingredient:'i'+i,qty,unit});
+ const recipes=[
+ {id:'hot',name:'Hotcakes',yield:1,lines:[line(0,330,'g'),line(1,1,'unidades'),line(2,3,'cucharaditas'),line(3,3,'cucharadas'),line(4,1,'unidades'),line(5,60,'g'),line(6,70,'g')],kind:'sauce',sauce:'i7',sauceQty:null,sauceUnit:'g'},
+ {id:'brown',name:'Brownies',yield:8,lines:[line(10,150,'g'),line(11,250,'g'),line(12,150,'g'),line(13,30,'g'),line(1,2,'unidades'),line(0,70,'g'),line(14,1,'cucharaditas'),line(7,3,'cucharadas')]},
+ {id:'roll',name:'Rollos de canela',yield:12,lines:[line(0,500,'g'),line(15,200,'ml'),line(10,50,'g'),line(1,1,'unidades'),line(11,100,'g'),line(2,1,'cucharadita'),line(16,150,'g'),line(17,50,'g'),line(10,80,'g'),line(3,120,'g'),line(18,150,'g'),line(15,50,'ml')]},
+ {id:'brazo',name:'Brazo de reina',yield:1,kind:'whole',divisions:8,lines:[line(3,180,'g'),line(1,5,'unidades'),line(0,200,'g'),line(19,1,'kg')]},
+ {id:'crepes',name:'Crepes rellenos',yield:15,kind:'fruit',fruits:[{ingredient:'i4',qty:null}],lines:[line(1,7,'unidades'),line(0,600,'g'),line(15,1,'L')]}
+ ];
+ recipes[2].lines[5].unit='cucharaditas';
+ return {version:1,ingredients,recipes,settings:{pack:0,packScope:'porción',other:0,otherScope:'preparación',light:0,lightScope:'preparación',gas:0,gasScope:'preparación',water:0,waterScope:'preparación',otherName:'Otro gasto',markup:30,round:100,currency:'CLP'},overrides:{},promos:{},sales:[]};
+}
+const key='dulce-panchita-local-v2';
+const VAT=0.19;
+function migrate(s){
+ if(!s||!s.settings||!s.overrides)return s;
+ s.sales??=[];
+ for(const i of s.ingredients||[]){
+  i.equiv??={};
+  if(!i.equiv.base){i.equiv.base='g';i.equiv.cucharadas??=18;i.equiv.cucharaditas??=7}
+ }
+ for(const c of [s.settings,...Object.values(s.overrides)]){
+  for(const k of ['light','gas','water']){c[k]??=0;c[k+'Scope']??='preparación'}
+  c.otherName??='Otro gasto';
+ }
+ return s;
+}
+let state=initial(),storageOK=true;
+function check(s){
+ if(!s||s.version!==1||!Array.isArray(s.ingredients)||!Array.isArray(s.recipes)||!s.settings||!s.overrides||!s.promos)throw Error('Formato de respaldo incorrecto');
+ const ids=new Set();
+ for(const i of s.ingredients){if(!i||typeof i.id!=='string'||ids.has(i.id)||typeof i.name!=='string'||!units.includes(i.unit)||!(i.price===null||valid(i.price))||!(i.quantity===null||valid(i.quantity))||!i.equiv||typeof i.equiv!=='object')throw Error('Ingrediente inválido');ids.add(i.id);for(const [k,v] of Object.entries(i.equiv))if(k==='base'? !['g','ml'].includes(v):!['cucharadas','cucharaditas','unidades'].includes(k)||!valid(v)||v===0)throw Error('Equivalencia inválida')}
+ const rids=new Set();
+ for(const r of s.recipes){if(!r||typeof r.id!=='string'||rids.has(r.id)||typeof r.name!=='string'||!valid(r.yield)||r.yield<1||!Array.isArray(r.lines))throw Error('Receta inválida');rids.add(r.id);for(const l of r.lines)if(!ids.has(l.ingredient)||!valid(l.qty)||!units.includes(l.unit))throw Error('Ingrediente de receta inválido');
+ if(r.kind==='sauce'&&(!ids.has(r.sauce)||!(r.sauceQty===null||valid(r.sauceQty))||!units.includes(r.sauceUnit)))throw Error('Salsa inválida');
+ if(r.kind==='fruit'&&(!Array.isArray(r.fruits)||r.fruits.some(f=>!ids.has(f.ingredient)||!(f.qty===null||valid(f.qty)))))throw Error('Fruta inválida')}
+ if(!rids.size||!['CLP','USD','EUR','MXN','ARS','PEN','COP'].includes(s.settings.currency)||![10,50,100,500,1000].includes(s.settings.round))throw Error('Configuración inválida');
+ for(const cfg of [s.settings,...Object.values(s.overrides)]){
+  for(const k of ['pack','other','light','gas','water','markup'])if(!valid(cfg[k]))throw Error('Gasto o porcentaje inválido');
+  for(const k of ['packScope','otherScope','lightScope','gasScope','waterScope'])if(!['porción','preparación'].includes(cfg[k]))throw Error('Gasto inválido');
+  if(typeof cfg.otherName!=='string'||![10,50,100,500,1000].includes(cfg.round))throw Error('Configuración inválida');
+ }
+ for(const arr of Object.values(s.promos))if(!Array.isArray(arr)||arr.some(p=>!Number.isInteger(p.qty)||p.qty<1||!valid(p.discount)||p.discount>100))throw Error('Promoción inválida');
+ if(!Array.isArray(s.sales))throw Error('Registro de ventas inválido');
+ for(const r of s.recipes){
+  if(r.yieldMode!==undefined&&!['whole','portions'].includes(r.yieldMode))throw Error('Rendimiento inválido');
+  if(r.photo!==undefined&&r.photo!==null&&!isPhoto(r.photo))throw Error('Foto inválida');
+ }
+ for(const v of s.sales){
+  if(!v||typeof v.id!=='string'||typeof v.recipeName!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v.date)||!['CLP','USD','EUR','MXN','ARS','PEN','COP'].includes(v.currency)||!Number.isInteger(v.qty)||v.qty<1||!['porción','preparación'].includes(v.unit))throw Error('Venta inválida');
+  if(typeof v.recipeId!=='string'||(v.createdAt!==undefined&&typeof v.createdAt!=='string'))throw Error('Datos de venta inválidos');
+  for(const k of ['costUnit','cost','gross','net','profit','discount'])if(typeof v[k]!=='number'||!Number.isFinite(v[k])||(k!=='profit'&&v[k]<0))throw Error('Importe de venta inválido');
+  if(v.discount>100)throw Error('Descuento inválido');
+ }
+ return s;
+}
+try{const raw=localStorage.getItem(key);if(raw)state=check(migrate(JSON.parse(raw)))}catch(e){storageOK=false}
+function isPhoto(s){return typeof s==='string'&&s.length<=2000000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(s)}
+const dbReady=new Promise(resolve=>{
+ try{
+  const req=indexedDB.open('dulce-panchita-datos',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('app');
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>resolve(null);req.onblocked=()=>resolve(null);
+ }catch(e){resolve(null)}
+});
+async function loadLocal(){
+ const db=await dbReady;if(!db)return;
+ try{
+  const raw=await new Promise((resolve,reject)=>{const q=db.transaction('app','readonly').objectStore('app').get(key);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)});
+  if(raw){state=check(migrate(raw));storageOK=true}
+ }catch(e){toast('No se pudo abrir el guardado local. Conserva tu respaldo.')}
+}
+async function save(){
+ const snapshot=JSON.parse(JSON.stringify(state));
+ try{
+  const db=await dbReady;
+  if(db)await new Promise((resolve,reject)=>{const tx=db.transaction('app','readwrite');tx.objectStore('app').put(snapshot,key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});
+  else localStorage.setItem(key,JSON.stringify(snapshot));
+  storageOK=true;return true;
+ }catch(e){storageOK=false;toast('No se pudo guardar. Exporta un respaldo JSON.');return false}
+}
+let timer;function toast(msg){$('#status').textContent=cap(msg);clearTimeout(timer);timer=setTimeout(()=>$('#status').textContent='',3500)}
+const ing=i=>state.ingredients.find(x=>x.id===i);
+const recipe=i=>state.recipes.find(x=>x.id===i);
+const money=n=>n==null||!Number.isFinite(n)?'Pendiente':new Intl.NumberFormat('es-CL',{style:'currency',currency:state.settings.currency,maximumFractionDigits:state.settings.currency==='CLP'?0:2}).format(n);
+const fmt=n=>new Intl.NumberFormat('es-CL',{maximumFractionDigits:4}).format(n);
+function factor(i,u){
+ const from=base(u),to=base(i.unit);
+ if(from===to)return scale(u);
+ const anchor=i.equiv.base;
+ const anchorAmount=(unit)=>base(unit)===anchor?scale(unit):i.equiv[base(unit)]||null;
+ const a=anchorAmount(u),b=anchorAmount(i.unit);
+ return a&&b?a/b:null;
+}
+function costLine(l){
+ const i=ing(l.ingredient);if(!i)return {cost:null,issue:'Ingrediente inexistente'};
+ if(!valid(l.qty)||l.qty===0)return {cost:null,issue:i.name+': falta cantidad utilizada'};
+ if(!valid(i.price)||!valid(i.quantity)||i.quantity<=0)return {cost:null,issue:i.name+': falta precio o cantidad del paquete'};
+ const f=factor(i,l.unit);if(!f||!Number.isFinite(f))return {cost:null,issue:i.name+': falta equivalencia entre '+l.unit+' y '+i.unit};
+ return {cost:l.qty*f*i.price/(i.quantity*scale(i.unit))};
+}
+function linesFor(r){
+ let lines=r.lines.map(l=>({...l,group:'Masa / preparación'}));
+ if(r.kind==='sauce')lines.push({ingredient:r.sauce,qty:r.sauceQty,unit:r.sauceUnit,group:'Salsa'});
+ if(r.kind==='fruit')for(const f of r.fruits)lines.push({ingredient:f.ingredient,qty:f.qty==null?null:f.qty*r.yield,unit:'g',group:'Relleno'});
+ return lines;
+}
+function totals(r){
+ const lines=linesFor(r).map(l=>({...l,...costLine(l)}));const issues=lines.filter(l=>l.issue).map(l=>l.issue);
+ if(r.kind==='fruit'&&!r.fruits.length)issues.push('Selecciona al menos una fruta');
+ const sum=arr=>arr.some(l=>l.cost==null)?null:arr.reduce((a,l)=>a+l.cost,0);
+ return {lines,issues:[...new Set(issues)],total:issues.length?null:sum(lines),base:sum(lines.filter(l=>l.group!=='Relleno')),fruit:r.kind==='fruit'?(r.fruits.length?sum(lines.filter(l=>l.group==='Relleno')):null):0};
+}
+const config=r=>state.overrides[r.id]||state.settings;
+const recipeUnits=r=>r.yieldMode==='whole'?1:r.yieldMode==='portions'?r.yield:r.kind==='whole'?r.divisions:r.yield;
+const yieldLabel=r=>r.yieldMode==='whole'?'Preparación completa':fmt(recipeUnits(r))+' porciones';
+const saleUnit=r=>r.yieldMode==='whole'?'preparación':'porción';
+const roundUp=(n,step)=>Math.ceil(n/step-1e-10)*step;
+function calculate(r){
+ const t=totals(r),c={...config(r)},y=r.yield;
+ if(page===2&&r.id===chosen&&trialMarkup!==null)c.markup=trialMarkup;
+ const portions=recipeUnits(r);
+ const extra=(amount,scope)=>scope==='porción'?amount*portions:amount;
+ const extraTotal=['pack','light','gas','water','other'].reduce((sum,k)=>sum+extra(c[k],c[k+'Scope']),0);
+ const total=t.total==null?null:t.total+extraTotal;
+ const cost=total==null?null:total/portions;
+ const raw=cost==null?null:cost*(1+c.markup/100);
+ const suggested=raw==null?null:roundUp(raw,c.round);
+ const tax=suggested==null?null:taxAmount(suggested);
+ const gross=tax==null?null:suggested+tax;
+ return {t,c,total,cost,raw,suggested,tax,gross,portions,profit:suggested==null?null:suggested-cost};
+}
+function currencyRound(n){const f=state.settings.currency==='CLP'?1:100;return Math.round((n+Number.EPSILON)*f)/f}
+const taxAmount=net=>currencyRound(net*VAT);
+const tabs=['Ingredientes comprados','Recetas','Calculadora de precios','Configuración'];
+let page=1,chosen=state.recipes[0].id;
+function render(){
+ $('#hero').hidden=page!==1;
+ if(!recipe(chosen))chosen=state.recipes[0].id;
+ const navButton=(t,i,cls='')=>'<button data-nav="'+i+'" class="'+cls+' '+(page===i?'active':'')+'" '+(page===i?'aria-current="page"':'')+'>'+t+'</button>';
+ const gear='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3h5l.7 2.5 2 .9 2.3-1.2 2.5 4.3-2 1.7v2l2 1.7-2.5 4.3-2.3-1.2-2 .9-.7 2.5h-5l-.7-2.5-2-.9-2.3 1.2L2 14.9l2-1.7v-2L2 9.5l2.5-4.3 2.3 1.2 2-.9z"/><circle cx="12" cy="12.2" r="3"/></svg>';
+ $('#nav').innerHTML='<div class="nav-links">'+tabs.slice(0,3).map((t,i)=>navButton(t,i)).join('')+'</div>'+
+ '<button data-nav="4" class="settings-tab '+(page===4?'active':'')+'" aria-label="Ventas" title="Ventas" '+(page===4?'aria-current="page"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2zM8 9h8M8 13h8M8 17h4"/></svg><span class="utility-label">Ventas</span></button>'+
+ '<button data-nav="3" class="settings-tab '+(page===3?'active':'')+'" aria-label="Configuración" title="Configuración" '+(page===3?'aria-current="page"':'')+'>'+gear+'<span class="utility-label">Configuración</span></button>';
+ [catalog,recipes,calculator,settings,salesPage][page]();
+}
+function heading(k,title,desc,action=''){return '<div class="eyebrow">'+k+'</div><div class="head"><div><h2>'+title+'</h2><p class="muted">'+desc+'</p></div>'+action+'</div>'}
+function catalog(){
+ $('#main').innerHTML=heading('01 · Despensa','Ingredientes comprados','Registra cada compra una sola vez. Los costos se actualizan en todas las recetas.','<button class="primary" data-act="newIng">+ Ingrediente</button>')+
+ '<div class="card tablewrap"><table><thead><tr><th>Ingrediente</th><th>Paquete</th><th>Precio</th><th>Costo base</th><th>Acciones</th></tr></thead><tbody>'+
+ state.ingredients.map(i=>{const ok=valid(i.price)&&i.quantity>0;return '<tr><td><b>'+esc(cap(i.name))+'</b></td><td>'+(i.quantity==null?'Pendiente':fmt(i.quantity)+' '+esc(i.unit))+'</td><td>'+money(i.price)+'</td><td>'+(ok?new Intl.NumberFormat('es-CL',{style:'currency',currency:state.settings.currency,maximumFractionDigits:4}).format(i.price/(i.quantity*scale(i.unit)))+' / '+esc(base(i.unit)):'Pendiente')+'</td><td><div class="actions"><button data-act="editIng" data-id="'+esc(i.id)+'">Editar</button><button class="danger" data-act="delIng" data-id="'+esc(i.id)+'">Eliminar</button></div></td></tr>'}).join('')+'</tbody></table></div>';
+}
+function recipeCards(){return '<div class="grid">'+state.recipes.map(r=>'<button class="recipe-card '+(r.id===chosen?'selected':'')+'" data-act="choose" data-id="'+esc(r.id)+'">'+(r.photo?'<img class="art" src="'+esc(r.photo)+'" alt="">':pastryArt(r.name))+'<span class="tag">'+yieldLabel(r)+'</span><strong>'+esc(cap(r.name))+'</strong><small>Ver receta →</small></button>').join('')+'</div>'}
+function ingredientTable(t){return '<div class="tablewrap"><table><thead><tr><th>Ingrediente</th><th>Cantidad</th><th>Costo</th></tr></thead><tbody>'+t.lines.map(l=>'<tr><td>'+esc(cap(ing(l.ingredient)?.name||'Desconocido'))+(l.group==='Relleno'?' <small>· Relleno</small>':'')+'</td><td>'+(l.qty==null?'Pendiente':fmt(l.qty)+' '+esc(l.unit))+'</td><td>'+money(l.cost)+'</td></tr>').join('')+'</tbody></table></div>'}
+function warning(t){return t.issues.length?'<div class="notice"><b>Datos pendientes</b><ul>'+t.issues.map(x=>'<li>'+esc(cap(x))+'</li>').join('')+'</ul></div>':''}
+function metric(label,value,hero=false){return '<div class="metric '+(hero?'heroPrice':'')+'"><small>'+label+'</small><strong>'+value+'</strong></div>'}
+function special(r){
+ let html='';
+ if(r.kind==='sauce')html='<div class="fields"><label>Salsa<select data-field="sauce">'+['i7','i8','i9'].filter(ing).map(i=>'<option value="'+i+'" '+(r.sauce===i?'selected':'')+'>'+esc(cap(ing(i).name))+'</option>').join('')+'</select></label><label>Cantidad de salsa<input type="number" min="0.0001" step="any" data-field="sauceQty" value="'+(r.sauceQty??'')+'" placeholder="Por definir"></label><label>Unidad<select data-field="sauceUnit">'+opt(units,r.sauceUnit)+'</select></label></div>';
+ if(r.kind==='whole'&&!r.yieldMode)html='<div class="fields"><label>Porciones por preparación<select data-field="divisionChoice">'+opt([6,8,10,12,15,16,'Personalizada'],[6,8,10,12,15,16].includes(r.divisions)?r.divisions:'Personalizada')+'</select></label><label>Cantidad personalizada<input type="number" min="1" step="1" data-field="divisions" value="'+r.divisions+'"></label></div>';
+ if(r.kind==='fruit')html='<p class="muted">Selecciona frutas y gramos por porción.</p>'+[['i4','Plátano'],['i5','Arándanos'],['i20','Frutillas']].filter(x=>ing(x[0])).map(([i,n])=>{const f=r.fruits.find(f=>f.ingredient===i);return '<div class="split spacer"><label class="check"><input type="checkbox" data-fruit="'+i+'" '+(f?'checked':'')+'> '+esc(cap(ing(i).name))+'</label><label>Gramos por porción<input type="number" min="0.0001" step="any" data-fruitqty="'+i+'" value="'+(f?.qty??'')+'" '+(f?'':'disabled')+' placeholder="Pendiente"></label></div>'}).join('');
+ return html;
+}
+function recipes(){
+ const r=recipe(chosen),t=totals(r),n=recipeUnits(r);
+ $('#main').innerHTML=heading('02 · Recetario','Recetas','Selecciona una tarjeta para ver y ajustar su preparación.','<button class="primary" data-act="newRecipe">+ Nueva receta</button>')+recipeCards()+
+ '<section class="card section"><div class="head"><div><h3>'+esc(cap(r.name))+'</h3><p class="muted">Rendimiento · '+yieldLabel(r)+'</p></div><button data-act="editRecipe">Editar receta y foto</button></div>'+special(r)+ingredientTable(t)+
+ '<div class="metrics">'+metric('Ingredientes · preparación',money(t.total))+metric('Ingredientes · porción',money(t.total==null?null:t.total/n))+'</div>'+
+ (r.kind==='fruit'?'<p>Masa · '+money(t.base)+' · Relleno · '+money(t.fruit)+'</p>':'')+warning(t)+'<button class="primary" data-act="toCalc">Calcular precio →</button></section>';
+}
+function configFields(c){
+ const field=(name,label,html)=>'<label>'+label+html+'</label>';
+ const input=(k)=>'<input type="number" min="0" step="any" required name="'+k+'" value="'+c[k]+'">';
+ const scope=k=>'<select name="'+k+'">'+opt(['porción','preparación'],c[k])+'</select>';
+ const expense=(k,label)=>field(k,label,input(k))+field(k+'Scope',label+' corresponde a',scope(k+'Scope'));
+ return '<div class="fields">'+expense('pack','Empaque')+expense('light','Luz')+expense('gas','Gas')+expense('water','Agua')+
+ field('otherName','Nombre del otro gasto','<input name="otherName" required maxlength="60" value="'+esc(cap(c.otherName))+'">')+expense('other','Otro gasto')+
+ field('round','Redondear hacia arriba a','<select name="round">'+opt([10,50,100,500,1000],c.round)+'</select>')+'</div>';
+}
+function readConfig(form,markup){
+ const f=new FormData(form),c={markup,round:Number(f.get('round')),otherName:cap(String(f.get('otherName')).trim())||'Otro gasto'};
+ for(const k of ['pack','light','gas','water','other']){c[k]=Number(f.get(k));c[k+'Scope']=f.get(k+'Scope')}
+ return c;
+}
+const currencies=['CLP','USD','EUR','MXN','ARS','PEN','COP'];
+function expensePanel(c){
+ return '<details class="expense-panel"><summary>Gastos y redondeo de esta receta</summary>'+
+ '<p class="muted">Define los gastos por porción o por preparación para la receta seleccionada.</p>'+
+ '<form id="recipeExpensesForm">'+configFields(c)+
+ '<div class="fields spacer"><label>Moneda general<select name="currency">'+opt(currencies,state.settings.currency)+'</select></label></div>'+
+ '<div class="actions spacer"><button class="primary">Guardar gastos de esta receta</button><button type="button" data-act="resetRecipeExpenses">Usar gastos generales</button></div></form></details>';
+}
+function calcResults(){
+ const r=recipe(chosen),v=calculate(r);
+ const labels={pack:'Empaque',light:'Luz',gas:'Gas',water:'Agua',other:v.c.otherName};
+ const expenses=['pack','light','gas','water','other'].map(k=>'<tr><td>'+esc(cap(labels[k]))+'</td><td>'+money(v.c[k])+' / '+esc(v.c[k+'Scope'])+'</td><td>'+money(v.c[k]*(v.c[k+'Scope']==='porción'?v.portions:1))+'</td></tr>').join('');
+ return '<div class="metrics">'+metric('Ingredientes · preparación',money(v.t.total))+metric('Rendimiento',fmt(v.portions)+' porciones')+
+ metric('Ingredientes · porción',money(v.t.total==null?null:v.t.total/v.portions))+metric('Costo total · preparación',money(v.total))+metric('Costo · porción',money(v.cost))+metric('Precio calculado sin IVA',money(v.raw))+metric('Precio sugerido sin IVA',money(v.suggested))+metric('IVA 19 %',money(v.tax))+metric('Precio final con IVA',money(v.gross),true)+metric('Ganancia neta · porción',money(v.profit))+metric('Ganancia neta · preparación',money(v.profit==null?null:v.profit*v.portions))+'</div>'+
+ (v.portions>1?'<p><b>Preparación completa · precio sugerido con IVA</b> '+money(v.raw==null?null:(()=>{const n=roundUp(v.raw*v.portions,v.c.round);return n+taxAmount(n)})())+'</p>':'')+
+ '<p class="muted">El precio sin IVA se redondea al incremento elegido. El IVA se agrega al precio redondeado.</p>'+
+ '<details><summary>Desglose de gastos</summary><div class="tablewrap"><table><thead><tr><th>Gasto</th><th>Valor</th><th>Por preparación</th></tr></thead><tbody>'+expenses+'</tbody></table></div></details>'+warning(v.t);
+}
+function promotionResult(p){
+ const v=calculate(recipe(chosen));if(v.suggested==null)return '<div class="notice">Completa los costos de la receta para calcular la promoción.</div>';
+ const normal=v.gross*p.qty,discount=normal*p.discount/100,raw=normal-discount,final=roundUp(raw,v.c.round),cost=v.cost*p.qty,net=final/(1+VAT),tax=final-net;
+ return '<div class="metrics">'+metric('Precio normal con IVA',money(normal))+metric('Descuento',money(discount))+metric('Antes de redondear',money(raw))+metric('Promoción con IVA',money(final),true)+metric('IVA incluido',money(tax))+metric('Ahorro cliente',money(normal-final))+metric('Costo total',money(cost))+metric('Ganancia neta',money(net-cost))+'</div>'+
+ (final>=normal?'<div class="notice">El redondeo elimina el descuento.</div>':'')+(net<cost?'<div class="notice loss"><b>Alerta de pérdida</b> · El precio sin IVA queda por debajo del costo.</div>':'');
+}
+function promotions(){
+ const ps=state.promos[chosen]||[];
+ return '<section class="card"><h3>Promociones</h3><p class="muted">El descuento se aplica al precio unitario final con IVA.</p>'+
+ '<form id="promoForm"><div class="fields"><label>Cantidad<select name="preset">'+opt([2,3,6,12,'Personalizada'],2)+'</select></label><label>Cantidad personalizada<input name="custom" type="number" min="1" step="1" disabled></label><label>Descuento (%)<input name="discount" type="number" min="0" max="100" step="any" required placeholder="Ej. 10"></label></div><button class="primary spacer">Guardar promoción</button></form>'+
+ ps.map((p,i)=>'<details open><summary>'+fmt(p.qty)+' unidades · '+fmt(p.discount)+'% de descuento</summary>'+ '<div data-promo-result="'+i+'">'+promotionResult(p)+'</div><button class="danger" data-act="delPromo" data-index="'+i+'">Eliminar promoción</button></details>').join('')+'</section>';
+}
+function calculator(){
+ const r=recipe(chosen),c=config(r);
+ $('#main').innerHTML=heading('03 · Precios','Calculadora de precios','Prueba recargos y consulta el precio final por porción.')+
+ '<section class="card"><label>Receta<select id="calcRecipe">'+state.recipes.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===chosen?'selected':'')+'>'+esc(cap(x.name))+'</option>').join('')+'</select></label>'+
+ (r.kind==='whole'||r.kind==='sauce'||r.kind==='fruit'?'<div class="spacer">'+special(r)+'</div>':'')+
+ expensePanel(c)+
+ '<div class="spacer"><label>Porcentaje de ganancia (%)<input id="quickMarkup" type="number" min="0" step="any" value="'+(trialMarkup??c.markup)+'"></label><button class="spacer" data-act="saveMarkup">Guardar porcentaje para esta receta</button></div>'+
+ '<div id="results">'+calcResults()+'</div></section>'+promotions();
+}
+let trialMarkup=null;
+function refreshCalc(){
+ if(page!==2)return;
+ $('#results').innerHTML=calcResults();
+ document.querySelectorAll('[data-promo-result]').forEach(el=>{
+  const p=(state.promos[chosen]||[])[Number(el.dataset.promoResult)];if(p)el.innerHTML=promotionResult(p);
+ });
+}
+const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const saleMoney=(n,c)=>new Intl.NumberFormat('es-CL',{style:'currency',currency:c,maximumFractionDigits:c==='CLP'?0:2}).format(n);
+let saleFilters={from:'',to:'',recipe:'',currency:''};
+function saleSnapshot(r,qty,discount,actual){
+ const v=calculate(r);if(v.cost==null||v.gross==null)return null;
+ const gross=actual??(discount>0?roundUp(v.gross*qty*(1-discount/100),v.c.round):v.gross*qty);
+ const net=currencyRound(gross/(1+VAT)),cost=v.cost*qty;
+ return {recipeId:r.id,recipeName:r.name,unit:saleUnit(r),currency:state.settings.currency,qty,costUnit:v.cost,cost,gross,net,profit:net-cost,discount};
+}
+function previousSaleCost(s){
+ const order=v=>v.date+'|'+(v.createdAt||'')+'|'+v.id;
+ const previous=state.sales.filter(v=>v.recipeId===s.recipeId&&v.currency===s.currency&&v.unit===s.unit&&order(v)<order(s)).sort((a,b)=>order(b).localeCompare(order(a)))[0];
+ return previous?s.costUnit-previous.costUnit:null;
+}
+function costChange(s){
+ const delta=previousSaleCost(s);
+ if(delta===null)return '—';
+ if(Math.abs(delta)<0.000001)return 'Sin cambio';
+ return (delta>0?'+':'−')+saleMoney(Math.abs(delta),s.currency);
+}
+function salesPage(){
+ const f=saleFilters,c=f.currency||state.settings.currency;
+ const names=new Map(state.sales.map(s=>[s.recipeId,s.recipeName]));
+ const cs=[...new Set([state.settings.currency,...state.sales.map(s=>s.currency)])];
+ const list=state.sales.filter(s=>(!f.from||s.date>=f.from)&&(!f.to||s.date<=f.to)&&(!f.recipe||s.recipeId===f.recipe)&&s.currency===c).sort((a,b)=>b.date.localeCompare(a.date)||(b.createdAt||'').localeCompare(a.createdAt||''));
+ const sum=k=>list.reduce((a,s)=>a+s[k],0);
+ $('#main').innerHTML=heading('05 · Historial','Registro de ventas','Consulta las ventas por fecha y compara los costos y las ganancias guardados al vender.','<button class="primary" data-act="newSale">+ Registrar venta</button>')+
+ '<section class="card"><div class="fields"><label>Desde<input type="date" data-sale-filter="from" value="'+esc(f.from)+'"></label><label>Hasta<input type="date" data-sale-filter="to" value="'+esc(f.to)+'"></label><label>Receta<select data-sale-filter="recipe"><option value="">Todas</option>'+[...names].map(([k,n])=>'<option value="'+esc(k)+'" '+(k===f.recipe?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label><label>Moneda<select data-sale-filter="currency">'+cs.map(x=>'<option '+(x===c?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label></div></section>'+
+ '<section class="card"><h3>Resumen del período</h3><div class="metrics">'+metric('Ventas registradas',fmt(list.length))+metric('Ingresos con IVA',saleMoney(sum('gross'),c))+metric('Costo total',saleMoney(sum('cost'),c))+metric('Ganancia sin IVA',saleMoney(sum('profit'),c),true)+'</div></section>'+
+ '<section class="card"><h3>Ventas por fecha</h3>'+(list.length?'<div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Receta</th><th>Cantidad</th><th>Costo unitario</th><th>Cambio de costo</th><th>Costo total</th><th>Venta con IVA</th><th>Promoción</th><th>Ganancia</th><th></th></tr></thead><tbody>'+list.map(s=>'<tr><td>'+esc(s.date)+'</td><td>'+esc(s.recipeName)+'</td><td>'+fmt(s.qty)+' · '+esc(s.unit)+'</td><td>'+saleMoney(s.costUnit,c)+'</td><td>'+costChange(s)+'</td><td>'+saleMoney(s.cost,c)+'</td><td>'+saleMoney(s.gross,c)+'</td><td>'+(s.discount?fmt(s.discount)+' %':'Sin promoción')+'</td><td>'+saleMoney(s.profit,c)+'</td><td><button data-act="saleDetail" data-id="'+esc(s.id)+'">Ver</button></td></tr>').join('')+'</tbody></table></div>':'<p class="muted">No hay ventas para estos filtros. Registra una venta para empezar.</p>')+'</section>';
+}
+function salePreview(){
+ const f=$('#saleForm');if(!f)return null;
+ const d=new FormData(f),r=recipe(d.get('recipe')),qty=Number(d.get('qty')),discount=Number(d.get('discount')),actual=num(d.get('actual'));
+ const target=$('#salePreview');
+ if(!r||!Number.isInteger(qty)||qty<1||!valid(discount)||discount>100||(actual!==null&&!valid(actual))){target.innerHTML='<p class="notice">Revisa la cantidad, el descuento y el importe.</p>';return null}
+ const v=saleSnapshot(r,qty,discount,actual);
+ if(!v){target.innerHTML='<p class="notice">Completa los precios y cantidades de la receta en la calculadora antes de registrar esta venta.</p>';return null}
+ target.innerHTML='<div class="metrics">'+metric('Costo total',saleMoney(v.cost,v.currency))+metric('Venta con IVA',saleMoney(v.gross,v.currency))+metric('Ganancia sin IVA',saleMoney(v.profit,v.currency),true)+'</div>';
+ return v;
+}
+function salePromos(rid){
+ const select=$('#saleForm [name=promo]');if(!select)return;
+ select.innerHTML='<option value="">Sin promoción</option>'+(state.promos[rid]||[]).map((p,i)=>'<option value="'+i+'">'+fmt(p.qty)+' unidades · '+fmt(p.discount)+' %</option>').join('')+'<option value="custom">Personalizada</option>';
+}
+function newSale(){
+ modal('<form id="saleForm"><h3>Registrar venta</h3><p class="muted">Se guardarán los costos actuales de la receta junto con la venta. Si eliges una fecha anterior, se usarán igualmente los costos actuales.</p><div class="fields">'+
+ '<label>Fecha<input type="date" name="date" required value="'+localDate()+'"></label>'+
+ '<label>Receta<select name="recipe">'+state.recipes.map(r=>'<option value="'+esc(r.id)+'" '+(r.id===chosen?'selected':'')+'>'+esc(r.name)+'</option>').join('')+'</select></label>'+
+ '<label>Cantidad vendida<input type="number" name="qty" min="1" step="1" required value="1"></label>'+
+ '<label>Promoción<select name="promo"></select></label>'+
+ '<label>Descuento (%)<input type="number" name="discount" min="0" max="100" step="any" required value="0"></label>'+
+ '<label>Total cobrado con IVA (opcional)<input type="number" name="actual" min="0" step="any" placeholder="Precio calculado"></label>'+
+ '<label>Nota (opcional)<input name="note" maxlength="200" placeholder="Detalle de la venta"></label></div>'+
+ '<div id="salePreview" class="sale-preview" aria-live="polite"></div>'+modalButtons()+'</form>');
+ salePromos(chosen);salePreview();
+}
+function saleDetail(s){
+ const m=n=>saleMoney(n,s.currency);
+ modal('<h3>Venta del '+esc(s.date)+'</h3><p><b>'+esc(s.recipeName)+'</b> · '+fmt(s.qty)+' · '+esc(s.unit)+'</p>'+
+ '<div class="metrics">'+metric('Costo unitario',m(s.costUnit))+metric('Costo total',m(s.cost))+metric('Venta con IVA',m(s.gross))+metric('Ingreso sin IVA',m(s.net))+metric('Ganancia sin IVA',m(s.profit),true)+'</div>'+
+ '<p>Promoción · '+esc(s.promotion||(s.discount?'Personalizada':'Sin promoción'))+'</p><p>Descuento registrado · '+fmt(s.discount)+' %</p>'+(s.note?'<p>Nota · '+esc(s.note)+'</p>':'')+
+ '<div class="actions spacer"><button data-act="close">Cerrar</button><button class="danger" data-act="deleteSale" data-id="'+esc(s.id)+'">Eliminar venta</button></div>');
+}
+
+
+function settings(){
+ $('#main').innerHTML=heading('04 · Preferencias','Configuración','Administra los respaldos de este dispositivo.')+
+ '<section class="card"><h3>Respaldo de datos</h3><p class="muted">Importa un archivo JSON anterior o descarga una copia de tus datos actuales.</p><div class="actions"><button class="primary" data-act="import">Importar JSON</button><button data-act="export">Exportar JSON</button></div><input hidden type="file" id="importFile" accept=".json,application/json"></section>'+
+ '<section class="card"><h3>Datos locales</h3><p class="muted">Los cambios se guardan en este navegador. Para llevarlos a otro dispositivo, exporta e importa el respaldo.</p><button class="danger" data-act="reset">Restablecer datos iniciales</button></section>';
+}
+function modal(html){$('#modal').innerHTML=html;$('#modal').showModal()}
+function closeModal(){$('#modal').close()}
+function modalButtons(){return '<div class="actions spacer"><button class="primary">Guardar</button><button type="button" data-act="close">Cancelar</button></div>'}
+function editIngredient(i){
+ const a=i||{name:'',price:null,quantity:null,unit:'g',equiv:{base:'g',cucharadas:18,cucharaditas:7}};
+ modal('<form id="ingredientForm" data-id="'+esc(i?.id||'')+'"><h3>'+(i?'Editar ingrediente':'Nuevo ingrediente')+'</h3><div class="fields">'+
+ '<label>Nombre<input name="name" required maxlength="100" value="'+esc(cap(a.name))+'"></label>'+
+ '<label>Precio del paquete ('+esc(state.settings.currency)+')<input name="price" type="number" min="0" step="any" value="'+(a.price??'')+'" placeholder="Pendiente"></label>'+
+ '<label>Cantidad del paquete<input name="quantity" type="number" min="0.000001" step="any" value="'+(a.quantity??'')+'" placeholder="Pendiente"></label>'+
+ '<label>Unidad de compra<select name="unit">'+opt(units,a.unit)+'</select></label></div>'+
+ '<details><summary>Equivalencias de medidas</summary><p class="muted">Indica el peso o volumen de una cuchara o de una unidad cuando necesites convertirla. Usa la misma unidad equivalente para todas las medidas de este ingrediente.</p><div class="fields"><label>Unidad equivalente<select name="equivBase">'+opt(['g','ml'],a.equiv.base||(['ml','L'].includes(a.unit)?'ml':'g'))+'</select></label>'+
+ '<label>Una cucharada (g o ml)<input name="tablespoon" type="number" min="0.000001" step="any" value="'+(a.equiv.cucharadas??'')+'"></label>'+
+ '<label>Una cucharadita (g o ml)<input name="teaspoon" type="number" min="0.000001" step="any" value="'+(a.equiv.cucharaditas??'')+'"></label><label>Una unidad (g o ml)<input name="each" type="number" min="0.000001" step="any" value="'+(a.equiv.unidades??'')+'"></label></div></details>'+modalButtons()+'</form>');
+}
+function editRecipe(isNew=false){
+ const r=isNew?{name:'',yield:1,lines:[]}:recipe(chosen);
+ const mode=r.yieldMode||'portions',count=recipeUnits(r);
+ modal('<form id="recipeForm" data-new="'+isNew+'"><h3>'+(isNew?'Nueva receta':'Editar receta')+'</h3><div class="fields"><label>Nombre<input name="name" required maxlength="100" value="'+esc(cap(r.name))+'" placeholder="Nombre de la receta"></label>'+
+ '<label>Tipo de rendimiento<select name="yieldMode"><option value="whole" '+(mode==='whole'?'selected':'')+'>Preparación completa</option><option value="portions" '+(mode==='portions'?'selected':'')+'>Número de porciones</option></select></label>'+
+ '<label id="portionField" '+(mode==='whole'?'hidden':'')+'>Número de porciones<input name="yield" type="number" min="1" step="1" '+(mode==='whole'?'disabled':'required')+' value="'+count+'"></label></div>'+
+ '<div class="spacer"><label>Foto de la receta<input type="file" name="recipePhoto" accept="image/jpeg,image/png,image/webp"></label><p class="photo-help">Elige una imagen JPG, PNG o WebP desde tu dispositivo.</p><div id="photoPreview"></div><button type="button" data-act="removePhoto">Quitar foto</button></div>'+
+ '<h3 class="spacer">Ingredientes de la preparación</h3><div id="editLines"></div><button type="button" data-act="addLine">+ Ingrediente</button>'+
+ (r.kind?'<p class="muted spacer">Las salsas y frutas se ajustan desde la ficha de la receta.</p>':'')+modalButtons()+'</form>');
+ const form=$('#recipeForm');form._photo=r.photo||null;form._photoVersion=0;showPhoto(form);
+ if(isNew&&state.ingredients.length)addLine();
+ else r.lines.forEach(l=>addLine(l));
+}
+function showPhoto(form){
+ const area=form.querySelector('#photoPreview');area.replaceChildren();
+ if(isPhoto(form._photo)){const img=document.createElement('img');img.className='photo-preview';img.alt='Vista previa de la receta';img.src=form._photo;area.append(img)}
+}
+async function preparePhoto(file){
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>15000000)throw Error('Elige una imagen JPG, PNG o WebP de hasta 15 MB.');
+ const url=URL.createObjectURL(file);
+ try{
+  const img=new Image();img.src=url;await img.decode();
+  const scale=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight));
+  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#fffaf2';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  const photo=canvas.toDataURL('image/jpeg',.75);if(!isPhoto(photo))throw Error('No se pudo preparar la foto.');return photo;
+ }finally{URL.revokeObjectURL(url)}
+}
+function addLine(l={}){
+ const el=document.createElement('div');el.className='editrow';
+ el.innerHTML='<label>Ingrediente<select name="ingredient">'+state.ingredients.map(i=>'<option value="'+esc(i.id)+'" '+(i.id===l.ingredient?'selected':'')+'>'+esc(cap(i.name))+'</option>').join('')+'</select></label>'+
+ '<label>Cantidad<input name="qty" type="number" min="0.000001" step="any" required value="'+(l.qty??'')+'"></label>'+
+ '<label>Unidad<select name="unit">'+opt(units,l.unit||'g')+'</select></label><button type="button" data-act="removeLine" aria-label="Quitar ingrediente">×</button>';
+ $('#editLines').append(el);
+}
+async function commit(msg='Cambios guardados'){const saved=save();render();if(await saved)toast(msg)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.nav!==undefined){page=Number(b.dataset.nav);trialMarkup=null;render();window.scrollTo({top:0,behavior:'smooth'});return}
+ const act=b.dataset.act;if(!act)return;
+ const k=b.dataset.id;
+ if(act==='close')return closeModal();
+ if(act==='newSale')return newSale();
+ if(act==='saleDetail'){const s=state.sales.find(x=>x.id===k);if(s)saleDetail(s);return}
+ if(act==='deleteSale'){
+  if(confirm('¿Eliminar esta venta del historial?')){state.sales=state.sales.filter(x=>x.id!==k);closeModal();commit('Venta eliminada')}return;
+ }
+ if(act==='removePhoto'){
+  const form=$('#recipeForm');if(form){form._photoVersion++;form._photoPending=false;form._photo=null;form.elements.recipePhoto.value='';form.querySelector('[type=submit],button.primary').disabled=false;showPhoto(form)}return;
+ }
+ if(act==='newIng')return editIngredient();
+ if(act==='editIng')return editIngredient(ing(k));
+ if(act==='delIng'){
+  const used=state.recipes.some(r=>linesFor(r).some(l=>l.ingredient===k))||state.recipes.some(r=>r.kind==='sauce'&&['i7','i8','i9'].includes(k)||r.kind==='fruit'&&['i4','i5','i20'].includes(k));
+  if(used){toast('Este ingrediente está vinculado a una receta. Retíralo de la receta antes de eliminarlo.');return}
+  if(confirm('¿Eliminar '+ing(k).name+'?')){state.ingredients=state.ingredients.filter(i=>i.id!==k);commit()}return;
+ }
+ if(act==='choose'){chosen=k;render();return}
+ if(act==='newRecipe')return editRecipe(true);
+ if(act==='editRecipe')return editRecipe();
+ if(act==='toCalc'){page=2;trialMarkup=null;render();return}
+ if(act==='addLine'){addLine();return}
+ if(act==='removeLine'){b.closest('.editrow').remove();return}
+ if(act==='saveMarkup'){
+  const x=$('#quickMarkup');if(!x.reportValidity()||x.value==='')return;
+  state.overrides[chosen]={...config(recipe(chosen)),markup:Number(x.value)};trialMarkup=null;commit();return;
+ }
+ if(act==='delPromo'){state.promos[chosen].splice(Number(b.dataset.index),1);commit();return}
+ if(act==='resetRecipeExpenses'){
+  const c={...config(recipe(chosen))};
+  for(const k of ['pack','light','gas','water','other']){c[k]=state.settings[k];c[k+'Scope']=state.settings[k+'Scope']}
+  c.otherName=state.settings.otherName;state.overrides[chosen]=c;commit('Gastos generales aplicados');return;
+ }
+ if(act==='export'){
+  const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='dulce-panchita-respaldo.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return;
+ }
+ if(act==='import'){$('#importFile').click();return}
+ if(act==='reset'&&confirm('¿Restablecer los datos iniciales? Se perderán los cambios guardados.')){state=initial();chosen=state.recipes[0].id;trialMarkup=null;commit('Datos restablecidos')}
+});
+document.addEventListener('input',e=>{
+ if(e.target.form?.id==='saleForm')salePreview();
+ if(e.target.id==='quickMarkup'){
+  const n=num(e.target.value);if(valid(n)){trialMarkup=n;refreshCalc()}
+ }
+});
+document.addEventListener('change',async e=>{
+ const el=e.target,r=recipe(chosen);
+ if(el.dataset.saleFilter){saleFilters[el.dataset.saleFilter]=el.value;salesPage();return}
+ if(el.form?.id==='saleForm'){
+  const f=el.form;
+  if(el.name==='recipe'){salePromos(el.value);f.elements.discount.value='0';f.elements.actual.value=''}
+  if(el.name==='promo'){
+   const p=el.value===''?null:(state.promos[f.elements.recipe.value]||[])[Number(el.value)];
+   f.elements.discount.value=el.value==='custom'?f.elements.discount.value:String(p?.discount||0);
+   if(p)f.elements.qty.value=String(p.qty);
+  }
+  if(el.name==='discount')f.elements.promo.value=Number(el.value)===0?'':'custom';
+  salePreview();return;
+ }
+ if(el.name==='yieldMode'&&el.form?.id==='recipeForm'){
+  const whole=el.value==='whole',field=el.form.querySelector('#portionField'),input=el.form.elements.yield;
+  field.hidden=whole;input.disabled=whole;input.required=!whole;return;
+ }
+ if(el.name==='recipePhoto'&&el.form?.id==='recipeForm'){
+  const form=el.form,file=el.files[0];if(!file)return;
+  const version=++form._photoVersion;form._photoPending=true;const submit=form.querySelector('button.primary');submit.disabled=true;
+  try{const photo=await preparePhoto(file);if(version===form._photoVersion){form._photo=photo;showPhoto(form)}}
+  catch(err){if(version===form._photoVersion){el.value='';toast(err.message)}}
+  finally{if(version===form._photoVersion){form._photoPending=false;submit.disabled=false}}
+  return;
+ }
+ if(el.id==='calcRecipe'){chosen=el.value;trialMarkup=null;render();return}
+ if(el.name==='preset'){const c=$('#promoForm [name=custom]');c.disabled=el.value!=='Personalizada';c.required=!c.disabled;return}
+ if(el.id==='importFile'){
+  const file=el.files[0];if(!file)return;
+  try{const data=check(migrate(JSON.parse(await file.text())));if(confirm('¿Reemplazar los datos actuales con este respaldo?')){state=data;chosen=state.recipes[0].id;trialMarkup=null;commit('Respaldo importado')}}catch(err){toast('No se pudo importar: '+err.message)}return;
+ }
+ if(el.dataset.field){
+  const k=el.dataset.field;
+  if(k==='divisionChoice'){if(el.value==='Personalizada'){$('[data-field=divisions]').focus();return}r.divisions=Number(el.value)}
+  else if(k==='divisions'){if(!el.reportValidity()||!Number.isInteger(Number(el.value))||Number(el.value)<1)return;r.divisions=Number(el.value)}
+  else if(k==='sauceQty'){if(!el.reportValidity())return;r.sauceQty=num(el.value)}
+  else r[k]=el.value;
+  save();if(page===2&&trialMarkup!==null){const v=trialMarkup;render();$('#quickMarkup').value=v;refreshCalc()}else render();return;
+ }
+ if(el.dataset.fruit){const i=el.dataset.fruit;if(el.checked)r.fruits.push({ingredient:i,qty:null});else r.fruits=r.fruits.filter(f=>f.ingredient!==i);save();render();return}
+ if(el.dataset.fruitqty){if(!el.reportValidity())return;const f=r.fruits.find(f=>f.ingredient===el.dataset.fruitqty);if(f)f.qty=num(el.value);save();render();return}
+});
+document.addEventListener('submit',e=>{
+ const f=e.target;if(!['ingredientForm','recipeForm','recipeExpensesForm','promoForm','saleForm'].includes(f.id))return;e.preventDefault();
+ const d=new FormData(f);
+ if(f.id==='saleForm'){
+  const snapshot=salePreview();if(!snapshot)return;
+  const date=String(d.get('date'));if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
+  const promo=f.elements.promo;const promotion=promo.value===''?(snapshot.discount?'Personalizada':'Sin promoción'):promo.selectedOptions[0].textContent;
+  state.sales.push({...snapshot,id:id(),date,createdAt:new Date().toISOString(),promotion,note:String(d.get('note')||'').trim()});
+  saleFilters={from:'',to:'',recipe:'',currency:snapshot.currency};
+  closeModal();commit('Venta registrada');return;
+ }
+ if(f.id==='ingredientForm'){
+  const name=cap(String(d.get('name')).trim());if(!name)return;
+  const k=f.dataset.id||id(),a={id:k,name,price:num(d.get('price')),quantity:num(d.get('quantity')),unit:d.get('unit'),equiv:{base:d.get('equivBase')}};
+  if(d.get('tablespoon')!=='')a.equiv.cucharadas=Number(d.get('tablespoon'));
+  if(d.get('teaspoon')!=='')a.equiv.cucharaditas=Number(d.get('teaspoon'));
+  if(d.get('each')!=='')a.equiv.unidades=Number(d.get('each'));
+  if(f.dataset.id)state.ingredients=state.ingredients.map(i=>i.id===k?a:i);else state.ingredients.push(a);
+  closeModal();commit();return;
+ }
+ if(f.id==='recipeForm'){
+  if(f._photoPending){toast('Espera a que termine de cargar la foto.');return}
+  const isNew=f.dataset.new==='true',r=isNew?{id:id()}:recipe(chosen),ls=[...$('#editLines').children].map(row=>({ingredient:row.querySelector('[name=ingredient]').value,qty:Number(row.querySelector('[name=qty]').value),unit:row.querySelector('[name=unit]').value}));
+  if(!ls.length){toast('Agrega al menos un ingrediente.');return}
+  r.name=cap(String(d.get('name')).trim());if(!r.name)return;r.lines=ls;
+  r.yieldMode=d.get('yieldMode')==='whole'?'whole':'portions';r.yield=r.yieldMode==='whole'?1:Number(d.get('yield'));
+  if(!Number.isInteger(r.yield)||r.yield<1)return;
+  if(r.kind==='whole')r.divisions=r.yield;
+  r.photo=f._photo||null;
+  if(isNew){state.recipes.push(r);chosen=r.id}
+  closeModal();commit(isNew?'Receta creada':'Cambios guardados');return;
+ }
+ if(f.id==='recipeExpensesForm'){
+  state.overrides[chosen]=readConfig(f,config(recipe(chosen)).markup);
+  if(currencies.includes(d.get('currency')))state.settings.currency=d.get('currency');
+  commit('Gastos de la receta guardados');return;
+ }
+ if(f.id==='promoForm'){
+  const qty=Number(d.get('preset')==='Personalizada'?d.get('custom'):d.get('preset')),discount=Number(d.get('discount'));
+  if(!Number.isInteger(qty)||qty<1||!valid(discount)||discount>100)return;
+  (state.promos[chosen]??=[]).push({qty,discount});commit('Promoción guardada');
+ }
+});
+
+async function boot(){
+ await loadLocal();chosen=state.recipes[0].id;render();
+ if(!storageOK)toast('Revisa el guardado local y conserva un respaldo.');
+}
+boot();
+
+</script>
+</body>
+</html>
