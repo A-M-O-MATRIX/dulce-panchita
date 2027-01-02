@@ -412,8 +412,10 @@ function saleDetail(s){
 
 function settings(){
  $('#main').innerHTML=heading('04 · Preferencias','Configuración','Administra los respaldos de este dispositivo.')+
+ cloudSettingsHtml()+
  '<section class="card"><h3>Respaldo de datos</h3><p class="muted">Importa un archivo JSON anterior o descarga una copia de tus datos actuales.</p><div class="actions"><button class="primary" data-act="import">Importar JSON</button><button data-act="export">Exportar JSON</button></div><input hidden type="file" id="importFile" accept=".json,application/json"></section>'+
- '<section class="card"><h3>Datos locales</h3><p class="muted">Los cambios se guardan en este navegador. Para llevarlos a otro dispositivo, exporta e importa el respaldo.</p><button class="danger" data-act="reset">Restablecer datos iniciales</button></section>';
+ '<section class="card"><h3>Datos locales</h3><p class="muted">Los cambios se guardan en este navegador. Conserva un respaldo antes de restablecer los datos.</p><button class="danger" data-act="reset">Restablecer datos iniciales</button></section>';
+ cloudOpen();
 }
 function modal(html){$('#modal').innerHTML=html;$('#modal').showModal()}
 function closeModal(){$('#modal').close()}
@@ -600,6 +602,105 @@ document.addEventListener('submit',e=>{
   (state.promos[chosen]??=[]).push({qty,discount});commit('Promoción guardada');
  }
 });
+
+// Conexión opcional. Las recetas y ventas siguen disponibles localmente.
+const cloudConfigKey='dulce-panchita-connection-v1';
+let cloudConfig={url:'',key:''},cloudClient=null,cloudClientId='',cloudSession=null,cloudBusy=false,cloudMessage='';
+try{cloudConfig={...cloudConfig,...JSON.parse(localStorage.getItem(cloudConfigKey)||'{}')}}catch(e){}
+function cloudSettingsHtml(){
+ return '<section class="card" id="cloudSection"><h3>Conexión con Supabase</h3><p class="muted">Sube o descarga el catálogo completo manualmente. Incluye recetas, fotos y ventas.</p>'+
+ '<form id="connectionForm"><div class="fields"><label>URL del proyecto<input name="url" type="url" required placeholder="https://proyecto.supabase.co" value="'+esc(cloudConfig.url)+'"></label>'+
+ '<label>Clave pública del proyecto<input name="key" required autocomplete="off" placeholder="sb_publishable_…" value="'+esc(cloudConfig.key)+'"></label></div><button class="primary spacer">Guardar conexión</button></form>'+
+ '<div id="cloudAccount" class="spacer"></div><p id="cloudNotice" class="notice" role="status" '+(cloudMessage?'':'hidden')+'>'+esc(cloudMessage)+'</p></section>';
+}
+function cloudNotice(message){
+ cloudMessage=message;const el=$('#cloudNotice');if(el){el.textContent=message;el.hidden=!message}
+}
+function cloudAccount(){
+ const el=$('#cloudAccount');if(!el)return;
+ if(cloudSession){
+  el.innerHTML='<p>Sesión iniciada · '+esc(cloudSession.user?.email||'Cuenta')+'</p><div class="actions"><button data-cloud="push" class="primary">Subir datos locales</button><button data-cloud="pull">Descargar de la nube</button><button data-cloud="logout">Cerrar sesión</button></div>';
+ }else{
+  el.innerHTML='<form id="cloudLoginForm"><div class="fields"><label>Correo<input name="email" type="email" autocomplete="email" required></label><label>Contraseña<input name="password" type="password" autocomplete="current-password" minlength="6" required></label></div><div class="actions spacer"><button class="primary" value="login">Entrar</button><button value="signup">Crear cuenta</button></div></form>';
+ }
+}
+async function getCloud(){
+ if(!cloudConfig.url||!cloudConfig.key)throw Error('Guarda primero la conexión del proyecto.');
+ const identity=cloudConfig.url+'|'+cloudConfig.key;
+ if(cloudClient&&cloudClientId===identity)return cloudClient;
+ const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
+ cloudClient=createClient(cloudConfig.url,cloudConfig.key);cloudClientId=identity;
+ const {data,error}=await cloudClient.auth.getSession();if(error)throw error;
+ cloudSession=data.session;return cloudClient;
+}
+async function cloudRun(action){
+ if(cloudBusy)return;cloudBusy=true;
+ try{await action()}catch(e){cloudNotice('No se pudo completar la operación. '+(e.message||'Revisa la conexión.'))}
+ finally{cloudBusy=false;cloudAccount()}
+}
+async function cloudOpen(){
+ cloudAccount();
+ if(cloudConfig.url&&cloudConfig.key)await cloudRun(async()=>{await getCloud();cloudNotice(cloudSession?'Sesión disponible.':'Inicia sesión para sincronizar.')});
+}
+async function cloudRow(client){
+ const {data,error}=await client.from('dulce_panchita_catalog').select('data,revision,updated_at').eq('id','principal').maybeSingle();
+ if(error)throw error;return data;
+}
+async function cloudTransfer(direction){
+ await cloudRun(async()=>{
+  const client=await getCloud();
+  if(!cloudSession)throw Error('Inicia sesión primero.');
+  cloudNotice(direction==='push'?'Consultando el catálogo antes de subir…':'Descargando el catálogo…');
+  const remote=await cloudRow(client);
+  if(direction==='pull'){
+   if(!remote){cloudNotice('El catálogo de la nube está vacío.');return}
+   const incoming=check(migrate(remote.data));
+   if(!confirm('¿Reemplazar los datos de este dispositivo con el catálogo de la nube?')){cloudNotice('Descarga cancelada.');return}
+   state=incoming;chosen=state.recipes[0].id;trialMarkup=null;
+   const saved=await save();render();cloudNotice(saved?'Catálogo descargado y guardado.':'Catálogo descargado, pero no se pudo guardar en este navegador. Exporta un respaldo.');
+   return;
+  }
+  const warning=remote?'¿Reemplazar el catálogo de la nube por los datos de este dispositivo?':'¿Subir el catálogo de este dispositivo a la nube?';
+  if(!confirm(warning)){cloudNotice('Subida cancelada.');return}
+  const row={id:'principal',data:JSON.parse(JSON.stringify(state)),revision:id(),updated_at:new Date().toISOString()};
+  let result;
+  if(remote){
+   let q=client.from('dulce_panchita_catalog').update(row).eq('id','principal');
+   q=remote.revision==null?q.is('revision',null):q.eq('revision',remote.revision);
+   result=await q.select('id,revision');
+  }else result=await client.from('dulce_panchita_catalog').insert(row).select('id,revision');
+  if(result.error)throw result.error;
+  if(!result.data?.length)throw Error('El catálogo cambió durante la subida. Descarga la versión actual antes de continuar.');
+  cloudNotice('Catálogo guardado en la nube.');
+ });
+}
+document.addEventListener('submit',e=>{
+ const f=e.target;
+ if(!['connectionForm','cloudLoginForm'].includes(f.id))return;
+ e.preventDefault();const d=new FormData(f);
+ if(f.id==='connectionForm'){
+  cloudRun(async()=>{
+   const url=new URL(String(d.get('url'))),key=String(d.get('key')).trim();
+   if(url.protocol!=='https:'||url.pathname!=='/'||url.search||url.hash||!key.startsWith('sb_publishable_'))throw Error('Usa la URL HTTPS del proyecto y su clave pública sb_publishable_.');
+   cloudConfig={url:url.origin,key};localStorage.setItem(cloudConfigKey,JSON.stringify(cloudConfig));
+   cloudClient=null;cloudClientId='';cloudSession=null;await getCloud();cloudNotice(cloudSession?'Conexión guardada. Sesión disponible.':'Conexión guardada. Inicia sesión o crea una cuenta.');
+  });return;
+ }
+ const signup=e.submitter?.value==='signup';
+ cloudRun(async()=>{
+  const client=await getCloud(),email=String(d.get('email')).trim(),password=String(d.get('password'));
+  const result=signup?await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await client.auth.signInWithPassword({email,password});
+  if(result.error)throw result.error;
+  cloudSession=result.data.session;
+  cloudNotice(cloudSession?'Sesión iniciada. Ya puedes subir o descargar.':'Revisa tu correo para confirmar la cuenta y luego vuelve a iniciar sesión.');
+ });
+});
+document.addEventListener('click',e=>{
+ const action=e.target.closest('[data-cloud]')?.dataset.cloud;if(!action)return;
+ if(action==='push'||action==='pull')cloudTransfer(action);
+ if(action==='logout')cloudRun(async()=>{const client=await getCloud();const {error}=await client.auth.signOut();if(error)throw error;cloudSession=null;cloudNotice('Sesión cerrada. Los datos locales se conservan.')});
+});
+
 
 async function boot(){
  await loadLocal();chosen=state.recipes[0].id;render();
